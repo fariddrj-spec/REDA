@@ -1,0 +1,642 @@
+{% comment %}
+  SECTION SAMPLE
+
+  inserer les CSS et JS relatif à la section de cette façon: on va le faire pour presque toutes les sections
+  config de base: padding, full-width, color scheme, section_rounded (la classe "gradiant" permet de recuperer le
+  background
+  linear gradiant s'il est configurer dans le color scheme. toujours la mettre)
+  la class "section-rounded" va donné des bord arrondis à la section (pixelage configurer globalement): ne s'applique pas
+  en full width
+
+  utiliser les snippets si le code est trop long
+
+  utiliser le ".media" pour gerer les images (voir base.css)
+
+  utiliser les placeholders en cas d'absence d'image dans les configs (permettre aux utilisateurs de voir où sera l'image)
+  "placeholder_svg_tag" : https://www.shopify.com/partners/blog/placeholder-images (voir la section "image-width-text")
+
+  on va creer un snippet "image-element" pour les images ou si non utiliser les filtres shopify pour generer des balises
+  image
+  {{ image | image_url: width: 300 | image_tag: loading: 'lazy', alt: image.alt }}
+{% endcomment %}
+
+{{ 'component-slider-carousel.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'component-slider-carousel.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  }
+
+  .section-{{ section.id }}-radius {
+    border-radius: {{ section.settings.border_block | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+  .section-{{ section.id }}-radius {
+    border-radius: {{ section.settings.border_block }}px;
+  }
+  }
+{%- endstyle -%}
+
+{%- style -%}
+  .section-slider-carousel .swiper-slide.swiper-slide-{{ section.id }} picture{
+    {% case section.settings.aspect_ratio %}
+      {% when "square" %}
+        --ratio-percent: 100%;
+      {% when "portrait" %}
+        --ratio-percent: 125%;
+      {% when "landscape" %}
+        --ratio-percent: 66.6%;
+      {% else %}
+        --ratio-percent: {{ 1 | divided_by: section.blocks.first.settings.image.aspect_ratio | times: 100 }}%;
+    {% endcase %}
+  }
+  @media screen and (max-width: 750px) {
+    .section-slider-carousel .swiper-slide.swiper-slide-{{ section.id }} picture{
+      {% case section.settings.mobile_aspect_ratio %}
+        {% when "square" %}
+          --ratio-percent: 100%;
+        {% when "portrait" %}
+          --ratio-percent: 125%;
+        {% when "landscape" %}
+          --ratio-percent: 66.6%;
+        {% else %}
+        {% if section.blocks.first.settings.image_mobile != blank %}
+          --ratio-percent: {{ 1 | divided_by: section.blocks.first.settings.image_mobile.aspect_ratio | times: 100 }}%;
+        {% endif %}
+      {% endcase %}
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="isolate{% unless section.settings.full_width %} page-width {% if section.settings.section_rounded %}section-rounded{% endif %}{% endunless %}"
+>
+  <div
+    class="content-container color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding {% if section.settings.full_width == false and section.settings.section_rounded %}section-rounded{% endif %}"
+  >
+    <slider-carousel
+      duration="{{ section.settings.duration }}"
+      loop="{{ section.settings.loop }}"
+      effect="{{ section.settings.effect }}"
+      direction="{{ section.settings.direction }}"
+      cursor-color="{{ section.settings.cursor_color }}"
+      cursor-background="{{ section.settings.cursor_background }}"
+      pagination-color="{{ section.settings.pagination_color }}"
+      pagination-background="{{ section.settings.pagination_background }}"
+      class="section-slider-carousel {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    >
+      <div class="swiper {% if section.settings.full_width == false and section.settings.section_rounded %}section-rounded{% endif %}">
+        <div class="swiper-wrapper">
+          {%- for slider in section.blocks -%}
+            <div class="swiper-slide swiper-slide-{{ section.id }}">
+              {%- style -%}
+                .section-{{ slider.id }}-radius {
+                  border-radius: {{ slider.settings.radius | times: 0.75 | round: 0 }}px;
+                }
+
+                @media screen and (min-width: 750px) {
+                .section-{{ slider.id }}-radius {
+                  border-radius: {{ slider.settings.radius }}px;
+                }
+                }
+
+                .section-{{ slider.id }}-padding {
+                  padding: {{ slider.settings.padding | times: 0.75 | round: 0 }}px;
+                }
+
+                @media screen and (min-width: 750px) {
+                .section-{{ slider.id }}-padding {
+                  padding: {{ slider.settings.padding }}px;
+                }
+                }
+              {%- endstyle -%}
+
+              <picture>
+                <source media="(min-width:750px)" srcset="{{ slider.settings.image | image_url }}">
+                <source media="(max-width:750px)" srcset="{{ slider.settings.image_mobile | image_url }}">
+                <img
+                  width="100%"
+                  height="100%"
+                  loading="eager"
+                  fetchpriority="high"
+                  srcset="{{ slider.settings.image | image_url }}"
+                  alt="{{ slider.settings.title | escape }}"
+                >
+              </picture>
+
+              <div class="section-slider-carousel-text color-{{ slider.settings.color_scheme }} {{ slider.settings.position_text }} {% if slider.settings.show %} show-desktop{% endif %} {% if slider.settings.show_mobile %} show-mobile{% endif %} section-{{ slider.id }}-radius section-{{ slider.id }}-padding {{ slider.settings.text_alignment }} {% if slider.settings.background %} transparent{% endif %}">
+                <p class="section-slider-carousel-sub-title {{ slider.settings.sub_title_size }}">
+                  {{ slider.settings.sub_title | escape }}
+                </p>
+                <h2 class="section-slider-carousel-title {{ slider.settings.title_size }}">
+                  {{ slider.settings.title | escape }}
+                </h2>
+                <a
+                  href="{{ slider.settings.page.link | escape }}"
+                  class="button section-slider-carousel-link color-{{ slider.settings.color_scheme }}"
+                  style="color: {{ slider.settings.link_color }};background: {{ slider.settings.link_background }};"
+                >
+                  {% if slider.settings.button_text != blank %}
+                    {{ slider.settings.button_text | escape }}
+                  {% else %}
+                    {{ slider.settings.page.title | escape }}
+                  {% endif %}
+                </a>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div
+          class="swiper-pagination {{ section.settings.position_pagination }}"
+          {% unless section.settings.show_pagination %}
+            style="display: none !important;"
+          {% endunless %}
+        ></div>
+        <div class="autoplay-progress">
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="21"></circle>
+          </svg>
+          <span></span>
+        </div>
+      </div>
+    </slider-carousel>
+  </div>
+</div>
+<span class="page-width hidden"></span>
+{% schema %}
+{
+  "name": "Slider Carousel",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "duration",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Durée du slide",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "effect",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        },
+        {
+          "value": "cube",
+          "label": "Cube"
+        },
+        {
+          "value": "coverflow",
+          "label": "Cover Flow"
+        },
+        {
+          "value": "flip",
+          "label": "Flip"
+        },
+        {
+          "value": "creative",
+          "label": "Creative"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        }
+      ],
+      "default": "slide",
+      "label": "Effet du slide"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ],
+      "default": "horizontal",
+      "label": "Direction du slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "default": true,
+      "label": "Boucle infinie"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Carré"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Paysage"
+        },
+        {
+          "value": "adapt",
+          "label": "Adaptatif"
+        }
+      ],
+      "default": "landscape",
+      "label": "Aspect Ratio"
+    },
+    {
+      "type": "select",
+      "id": "mobile_aspect_ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "Carré"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "landscape",
+          "label": "Paysage"
+        },
+        {
+          "value": "adapt",
+          "label": "Adaptatif"
+        }
+      ],
+      "default": "portrait",
+      "label": "Aspect Ratio Mobile"
+    },
+    {
+      "type": "checkbox",
+      "id": "section_rounded",
+      "default": false,
+      "label": "Section arrondie"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.rich-text.settings.full_width.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "Curseur"
+    },
+    {
+      "type": "color",
+      "id": "cursor_color",
+      "label": "Couleur",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "cursor_background",
+      "label": "Couleur de font",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Pagination"
+    },
+    {
+      "type": "select",
+      "id": "position_pagination",
+      "options": [
+        {
+          "value": "left",
+          "label": "Gauche"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "right",
+          "label": "Droite"
+        }
+      ],
+      "default": "center",
+      "label": "Position"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "default": true,
+      "label": "Afficher"
+    },
+    {
+      "type": "color",
+      "id": "pagination_color",
+      "label": "Couleur",
+      "default": "#fff"
+    },
+    {
+      "type": "color",
+      "id": "pagination_background",
+      "label": "Couleur de font",
+      "default": "#000000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider_carousel",
+      "name": "Un slider",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image desktop"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image mobile"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.all.colors.label",
+          "default": "scheme-1"
+        },
+        {
+          "type": "checkbox",
+          "id": "background",
+          "default": false,
+          "label": "Font transparent"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre"
+        },
+        {
+          "type": "text",
+          "id": "sub_title",
+          "label": "Sous-titre"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Lien"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Texte du lien"
+        },
+        {
+          "type": "select",
+          "id": "position_text",
+          "options": [
+            {
+              "value": "top-left",
+              "label": "En Haut à Gauche"
+            },
+            {
+              "value": "top-center",
+              "label": "En Haut au Centre"
+            },
+            {
+              "value": "top-right",
+              "label": "En Haut à Droite"
+            },
+            {
+              "value": "middle-left",
+              "label": "Au milieu à Gauche"
+            },
+            {
+              "value": "middle-center",
+              "label": "Au milieu au Centre"
+            },
+            {
+              "value": "middle-right",
+              "label": "Au milieu à Droite"
+            },
+            {
+              "value": "bottom-left",
+              "label": "En Bas à Gauche"
+            },
+            {
+              "value": "bottom-center",
+              "label": "En Bas au Centre"
+            },
+            {
+              "value": "bottom-right",
+              "label": "En Bas à Droite"
+            }
+          ],
+          "default": "middle-left",
+          "label": "Position du Texte"
+        },
+        {
+          "type": "range",
+          "id": "radius",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Arrondie Du Texte",
+          "default": 5
+        },
+        {
+          "type": "range",
+          "id": "padding",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "label": "Marge Inférieure Du Texte",
+          "default": 20
+        },
+        {
+          "type": "checkbox",
+          "id": "show",
+          "default": true,
+          "label": "Texte sur desktop"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_mobile",
+          "default": true,
+          "label": "Texte sur mobile"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "options": [
+            {
+              "value": "h3",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__1.label"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__2.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__3.label"
+            }
+          ],
+          "default": "h1",
+          "label": "Taille du titre"
+        },
+        {
+          "type": "select",
+          "id": "sub_title_size",
+          "options": [
+            {
+              "value": "h5",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__1.label"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__2.label"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.image-with-text.settings.desktop_image_width.options__3.label"
+            }
+          ],
+          "default": "h3",
+          "label": "Taille du sous-titre"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+            },
+            {
+              "value": "center",
+              "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+            },
+            {
+              "value": "right",
+              "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+            }
+          ],
+          "default": "left",
+          "label": "Alignement du texte"
+        },
+        {
+          "type": "header",
+          "content": "Lien"
+        },
+        {
+          "type": "color",
+          "id": "link_color",
+          "label": "Couleur",
+          "default": "#fff"
+        },
+        {
+          "type": "color",
+          "id": "link_background",
+          "label": "Couleur de font",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slider Carousel",
+      "blocks": [
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        },
+        {
+          "type": "slider_carousel"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

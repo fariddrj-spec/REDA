@@ -1,0 +1,141 @@
+{% comment %}
+    SECTION SAMPLE
+
+    inserer les CSS et JS relatif à la section de cette façon: on va le faire pour presque toutes les sections
+    config de base: padding, full-width, color scheme, section_rounded (la classe "gradiant" permet de recuperer le background 
+        linear gradiant s'il est configurer dans le color scheme. toujours la mettre)
+    la class "section-rounded" va donné des bord arrondis à la section (pixelage configurer globalement): ne s'applique pas en full width
+    
+    utiliser les snippets si le code est trop long 
+
+    utiliser le ".media" pour gerer les images (voir base.css)
+
+    utiliser les placeholders en cas d'absence d'image dans les configs (permettre aux utilisateurs de voir où sera l'image)
+        "placeholder_svg_tag" : https://www.shopify.com/partners/blog/placeholder-images (voir la section "image-width-text")
+
+    on va creer un snippet "image-element" pour les images ou si non utiliser les filtres shopify pour generer des balises image
+        {{ image | image_url: width: 300 | image_tag: loading: 'lazy', alt: image.alt }}
+    
+{% endcomment %}
+
+{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+        .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+    }
+{%- endstyle -%}
+
+<div class="isolate{% unless section.settings.full_width %} page-width {% if section.settings.section_rounded %}section-rounded{% endif %}{% endunless %}">
+    <div class="content-container color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+        
+    </div>
+    <div class="image-wrapper media {{ section.settings.ratio }}" 
+        {% if section.settings.ratio == 'adapt' and section.settings.image != blank %}
+            style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
+        {% endif %}
+    >
+        {{ section.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: section.settings.image.alt }}
+    </div>
+</div>
+
+
+{% schema %}
+{
+    "name": "t:sections.rich-text.name",
+    "tag": "section",
+    "class": "section",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.all.colors.label",
+            "default": "scheme-1"
+        },
+        {
+            "type": "checkbox",
+            "id": "section_rounded",
+            "default": false,
+            "label": "Section arrondie"
+        },
+        {
+            "type": "select",
+            "id": "ratio",
+            "label": "Oriantation",
+            "default": "media--square",
+            "options": [
+                {
+                    "value": "media--square",
+                    "label": "Carré"
+                },
+                {
+                    "value": "media--portrait",
+                    "label": "Portrait"
+                },
+                {
+                    "value": "media--landscape",
+                    "label": "Paysage"
+                },
+                {
+                    "value": "adapt",
+                    "label": "Conserver"
+                }
+            ]
+        },
+        {
+            "type": "checkbox",
+            "id": "full_width",
+            "default": true,
+            "label": "t:sections.rich-text.settings.full_width.label"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.all.padding.section_padding_heading"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 40
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 52
+        }
+    ],
+    "blocks": [
+        
+    ],
+    "presets": [
+        {
+            "name": "t:sections.rich-text.presets.name",
+            "blocks": []
+        }
+    ]
+}
+{% endschema %}

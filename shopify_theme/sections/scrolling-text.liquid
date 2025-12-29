@@ -1,0 +1,198 @@
+
+
+{%- style -%}
+    .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+
+    .section-{{ section.id }} .scroll-wrapper .scroll-content p {
+        font-size: {{ section.settings.font_size_mobile }}px;
+        {% if section.settings.text_uppercase == true %}
+            text-transform: uppercase;
+        {% endif %}
+        {% if section.settings.text_gradient != blank %}
+            background: {{ section.settings.text_gradient }};
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        {% endif %}
+    }
+
+    @media screen and (min-width: 750px) {
+        .section-{{ section.id }}-padding {
+            padding-top: {{ section.settings.padding_top }}px;
+            padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+        .section-{{ section.id }} .scroll-wrapper .scroll-content p {
+            font-size: {{ section.settings.font_size_desktop }}px;
+        }
+    }
+
+    {% if section.settings.text_bold == true %}
+        .section-{{ section.id }} scrolling-text p {
+            font-weight: bold;
+        }
+    {% endif %}
+{%- endstyle -%}
+
+{%- if request.design_mode -%}
+    <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<div class="isolate section-{{ section.id }} section-{{ section.id }}-padding
+    {%- unless section.settings.full_width -%} page-width{% if section.settings.section_rounded %} section-rounded{% endif %}{%- endunless -%}"
+>
+    <div class="color-{{ section.settings.color_scheme }} gradient">
+        {% liquid
+            assign iteration = 10 | divided_by: section.blocks.size
+            if section.blocks.size >= 10
+                assign iteration = 1
+            endif
+            
+            render 'scrolling-text', section: section, iteration: iteration
+        %}
+    </div>
+</div>
+<span class="page-width hidden"></span>
+
+{% schema %}
+{
+    "name": "t:sections.scrolling_text.settings.name",
+    "tag": "section",
+    "class": "section",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "color_scheme",
+            "id": "color_scheme",
+            "label": "t:sections.scrolling_text.settings.color_scheme.label",
+            "default": "scheme-1"
+        },
+        {
+            "type": "color_background",
+            "id": "text_gradient",
+            "label": "t:sections.scrolling_text.settings.text_gradient.label",
+            "info": "t:sections.scrolling_text.settings.text_gradient.info"
+        },
+        {
+            "type": "number",
+            "id": "animation_duration",
+            "label": "t:sections.scrolling_text.settings.animation_duration.label",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "font_size_desktop",
+            "min": 0,
+            "max": 48,
+            "step": 1,
+            "unit": "px",
+            "label": "t:sections.scrolling_text.settings.font_size_desktop.label",
+            "default": 24
+        },
+        {
+            "type": "range",
+            "id": "font_size_mobile",
+            "min": 0,
+            "max": 48,
+            "step": 1,
+            "unit": "px",
+            "label": "t:sections.scrolling_text.settings.font_size_mobile.label",
+            "default": 18
+        },
+        {
+            "type": "radio",
+            "label": "t:sections.scrolling_text.settings.scrolling_sense.label",
+            "id": "scrolling_sense",
+            "options":[
+                {
+                    "label": "t:sections.scrolling_text.settings.scrolling_sense.option.option__1",
+                    "value": "right-left"
+                },
+                {
+                    "label": "t:sections.scrolling_text.settings.scrolling_sense.option.option__2",
+                    "value": "left-right"
+                }
+            ],
+            "default": "right-left"
+        },
+        {
+            "type": "checkbox",
+            "label": "Text in bold",
+            "id": "t:sections.scrolling_text.settings.text_bold.label",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "label": "t:sections.scrolling_text.settings.text_uppercase.label",
+            "id": "text_uppercase",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "full_width",
+            "default": true,
+            "label": "t:sections.rich-text.settings.full_width.label"
+        },
+        {
+            "type": "checkbox",
+            "id": "section_rounded",
+            "default": false,
+            "label": "Section arrondie"
+        },
+        {
+            "type": "header",
+            "content": "t:sections.all.padding.section_padding_heading"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_top",
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 100,
+            "step": 4,
+            "unit": "px",
+            "label": "t:sections.all.padding.padding_bottom",
+            "default": 60
+        }
+    ],
+    "blocks": [
+        {
+            "type": "@app"
+        },
+        {
+            "type": "text",
+            "name": "t:sections.scrolling_text.blocks.text.name",
+            "settings": [
+                {
+                    "type": "richtext",
+                    "id": "message",
+                    "label": "t:sections.scrolling_text.blocks.text.settings.massage.label",
+                    "default": "<p>Text déroulant</p>"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "t:sections.scrolling_text.settings.name",
+            "blocks": [
+                {
+                    "type": "text"
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

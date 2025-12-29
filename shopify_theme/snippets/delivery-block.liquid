@@ -1,0 +1,18 @@
+{% assign content = block.settings.content %}
+{% capture start %}
+    <delivery-date 
+        data-delay-start="{{ block.settings.start_delay }}"
+        data-delay="{{ block.settings.end_delay }}"
+        data-remove-weekend="{{ block.settings.no_weekend }}"
+    ><span class="start"></span></delivery-date>
+{% endcapture %}
+{% capture end %}
+    <delivery-date 
+        data-delay-start="{{ block.settings.start_delay }}"
+        data-delay="{{ block.settings.end_delay }}"
+        data-remove-weekend="{{ block.settings.no_weekend }}"
+    ><span class="end"></span></delivery-date>
+{% endcapture %}
+<div class="delivery-block">
+    {{ content | replace: '#date-start#', start | replace: '#date-end#', end }}
+</div>

@@ -1,0 +1,60 @@
+{% comment %}
+    Renders a slide component
+
+    Accepts:
+    - section: {Object}
+    - iteration: number, number of time all the texts is repeated
+
+    Usage:
+    {% render 'scrolling-text', 
+        content: section, 
+        iteration: 5
+    %}
+{% endcomment %}
+
+{% style %}
+    {% if section.settings.scrolling_sense == 'left-right' %}
+        @keyframes loop {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+    {% else %}
+        @keyframes loop {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    {% endif %}
+    
+    .scroll-wrapper .scroll-content {
+        animation: loop {{ section.settings.animation_duration }}s linear infinite;
+    }
+{% endstyle %}
+<div class="scroll-wrapper">
+    {% for iterator in (1..2) %}
+        <scrolling-text class="scroll-content">
+            {% for iterator in (1..iteration) %}
+                {% for block in section.blocks %}
+                    {%- if block.settings.message != blank -%}
+                        {{ block.settings.message }}
+                        {%- if block.settings.link != blank -%}
+                            <a
+                                href="{{ block.settings.link }}"
+                                class="announcement-bar__link link link--text focus-inset animate-arrow"
+                            > 
+                                {{ block.settings.link }}
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+        </scrolling-text>
+    {% endfor %}
+</div>

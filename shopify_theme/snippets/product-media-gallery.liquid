@@ -1,0 +1,16 @@
+
+{% if section.settings.gallery_layout == "stacked" or section.settings.gallery_layout == "columns" %}
+  {% render 'product-media-gallery-lagacy', 
+    section: section, 
+    product: product,
+    variant_images: variant_images,
+    limit:limit
+  %}
+{% else %}
+{% render 'product-media-gallery-additionnal', 
+  section: section, 
+  product: product,
+  variant_images: variant_images,
+  limit:limit
+%}
+{% endif %}

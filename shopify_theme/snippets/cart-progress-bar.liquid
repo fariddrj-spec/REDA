@@ -1,0 +1,35 @@
+{% comment %}
+    Renders a progress bar
+
+    Usage:
+    {% render 'cart-progress-bar',%}
+{% endcomment %}
+{% liquid
+    assign total_price = cart.total_price | divided_by: 100.0
+    assign free_shipping_amount = settings.free_shipping_amount | times: 1.0
+    assign remaining_amount = free_shipping_amount | minus: total_price | times: 100.0 | money
+
+    if total_price >= free_shipping_amount 
+    assign percentage = '100'
+    else 
+    assign percentage = total_price | divided_by: free_shipping_amount | times: 100.0
+    endif
+%}
+<div class="cart-progress__bar">
+    {% if percentage == '100' %}
+        <div class="congratulation-message">{{ settings.congrulation_message }}</div>
+    {% endif %}
+    <div class="progress-block quick-add-hidden">
+        {% capture html_price %}
+            <span class="bold">{{ remaining_amount }}</span>
+        {% endcapture %}
+        {% if percentage != '100' %}
+            <p class="progress-block__title">{{ settings.remaining_amount_message | replace: '#amount#', html_price }}</p>
+        {% endif %}
+        <div 
+            class="progress-block__progress" 
+            style="--progress: {{ percentage }}%; --bg: {{ settings.background_bar }}; --gd: {{ settings.gradiant_bar}}" >
+            <div class="progress-block__progress-content"></div>
+        </div>
+    </div>
+</div>

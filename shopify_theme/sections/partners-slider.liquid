@@ -1,0 +1,288 @@
+{% schema %}
+{
+  "name": "Partenaires Slider",
+  "tag": "section",
+  "class": "section-partners-slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Ils parlent de nous"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Sous-titre",
+      "default": "Notre marque a été mentionnée dans la presse et les médias :"
+    },
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Vitesse du slider",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Hauteur des logos",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Espacement haut",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Espacement bas",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image du logo"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "URL de l'image (alternative)",
+          "info": "Utilisez ceci si vous préférez une URL externe"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Texte alternatif",
+          "default": "Logo partenaire"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien (optionnel)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Partenaires Slider",
+      "blocks": [
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Le_Monde.svg",
+            "alt_text": "Logo Le Monde"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/fr/a/a7/La-provence-2023.svg",
+            "alt_text": "Logo La Provence"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Libération.svg",
+            "alt_text": "Logo Libération"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Logo_TF1_2013.svg",
+            "alt_text": "Logo TF1"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Marie_Claire_Magazine_logo.svg",
+            "alt_text": "Logo Marie Claire"
+          }
+        },
+        {
+          "type": "logo",
+          "settings": {
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Le_Parisien_logo.svg",
+            "alt_text": "Logo Le Parisien"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .partners-slider-wrapper {
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+  }
+
+  .partners-slider-content {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .partners-slider-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+
+  .partners-slider-subheading {
+    color: #666;
+    margin-bottom: 1.5rem;
+  }
+
+  .partners-slider-track {
+    display: flex;
+    gap: 3rem;
+    animation: scroll {{ section.settings.slide_speed }}s linear infinite;
+    width: max-content;
+  }
+
+  .partners-slider-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .partners-slider-container::before,
+  .partners-slider-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .partners-slider-container::before {
+    left: 0;
+    background: linear-gradient(to right, white, transparent);
+  }
+
+  .partners-slider-container::after {
+    right: 0;
+    background: linear-gradient(to left, white, transparent);
+  }
+
+  .partners-logo-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .partners-logo-item img {
+    height: {{ section.settings.logo_height }}px;
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.85;
+    transition: all 0.3s ease;
+  }
+
+  .partners-logo-item:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .partners-slider-track:hover {
+    animation-play-state: paused;
+  }
+</style>
+
+<div class="partners-slider-wrapper">
+  {% if section.settings.heading != blank or section.settings.subheading != blank %}
+    <div class="partners-slider-content">
+      {% if section.settings.heading != blank %}
+        <h2 class="partners-slider-heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p class="partners-slider-subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div class="partners-slider-container">
+    <div class="partners-slider-track">
+      {% for block in section.blocks %}
+        <div class="partners-logo-item" {{ block.shopify_attributes }}>
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" target="_blank" rel="noopener">
+          {% endif %}
+          
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: height: section.settings.logo_height | image_tag: alt: block.settings.alt_text }}
+          {% elsif block.settings.image_url != blank %}
+            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+          {% endif %}
+          
+          {% if block.settings.link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+      
+      {% comment %} Duplicate for infinite loop {% endcomment %}
+      {% for block in section.blocks %}
+        <div class="partners-logo-item">
+          {% if block.settings.link != blank %}
+            <a href="{{ block.settings.link }}" target="_blank" rel="noopener">
+          {% endif %}
+          
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: height: section.settings.logo_height | image_tag: alt: block.settings.alt_text }}
+          {% elsif block.settings.image_url != blank %}
+            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt_text }}" loading="lazy">
+          {% endif %}
+          
+          {% if block.settings.link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

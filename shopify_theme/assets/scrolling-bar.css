@@ -1,0 +1,39 @@
+.utility-bar {
+  height: auto;
+}
+.announcement-bar p {
+  margin: 0;
+}
+.scroll-wrapper,
+.scroll-wrapper .scroll-content {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2rem;
+}
+.scroll-wrapper {
+  flex-wrap: nowrap;
+  width: 100%;
+  height: auto;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.scroll-wrapper .scroll-content {
+  padding: 5px 0;
+  white-space: nowrap;
+}
+.scroll-wrapper .scroll-content p {
+  margin: 0;
+}
+
+.sticky-anouncement.animate {
+  position: sticky;
+  width: 100%;
+  top: 0;
+  transition: top .15s ease-out
+}
+
+.sticky-anouncement .utility-bar__with-social {
+  display: none;
+}

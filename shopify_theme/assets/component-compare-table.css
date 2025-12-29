@@ -1,0 +1,63 @@
+.compare-table__images{
+    display: flex;
+    margin-bottom: 5px;
+}
+.compare-table__images >*{
+    width: calc(100% / var(--size));
+    flex-shrink: 0;
+}
+.compare-table__images img{
+    max-width: 200px;
+    max-height: 200px;
+    height: auto;
+    margin: auto;
+    display: block;
+}
+.compare-table{
+    margin-top: 20px;
+}
+.compare-table table{
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+    border-collapse: collapse;
+}
+.compare-table table a{
+    text-decoration: none;
+}
+.compare-table table th{
+    border: none;
+    padding: 0;
+}
+.compare-table table td{
+    border: none;
+    padding: 0;
+}
+.compare-table table td:not(:has(.head)){
+    border-bottom: 1px solid var(--border-color);
+}
+.compare-table table .head{
+    display: block;
+    padding: 10px;
+    margin: 1px;
+    border-radius: 5px;
+    background: var(--head-bg);
+    color: var(--head-color);
+}
+.compare-table table svg{
+    width: 15px;
+    color: var(--check-color);
+}
+.compare-table table .icon-plus{
+    transform: rotate(45deg);
+    color: var(--cross-color);
+}
+@media screen and (max-width: 768px) {
+    .compare-table__images{
+        display: none;
+    }
+    .compare-table table .head{
+        padding: 5px;
+    }
+}

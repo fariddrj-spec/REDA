@@ -1,0 +1,173 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": { "type": "title", "settings": {} },
+        "text_m3tbh6": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "progress_gC6jwk": {
+          "type": "progress",
+          "settings": {
+            "titre": "100% de plaisir garanti !",
+            "percent": 100,
+            "grandiant": "linear-gradient(248deg, rgba(246, 120, 191, 1), rgba(255, 211, 236, 1) 100%)",
+            "bg": "#d1d1d6"
+          }
+        },
+        "rating_fyc9AT": {
+          "type": "rating",
+          "settings": { "star_color": "#000000" }
+        },
+        "price": { "type": "price", "settings": {} },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": { "picker_type": "button", "activate_swatches": true }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": { "near_button": true }
+        },
+        "inventory_xtdDHA": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 10,
+            "show_inventory_quantity": false
+          }
+        },
+        "four_infos_WzFhUN": {
+          "type": "four-infos",
+          "settings": {
+            "lines": true,
+            "text1": "🇺🇸 𝗣𝗿𝗼𝗱𝘂𝗶𝘁 𝟭𝟬𝟬% 𝗮𝗺𝗲́𝗿𝗶𝗰𝗮𝗶𝗻",
+            "text2": "🍫 𝗩𝗮𝗿𝗶𝗲́𝘁𝗲́ 𝗴𝗼𝘂𝗿𝗺𝗮𝗻𝗱𝗲",
+            "text3": "🍬 𝗦𝗮𝘃𝗲𝘂𝗿𝘀 𝗶𝗻𝗲́𝗱𝗶𝘁𝗲𝘀",
+            "text4": "🌟 𝗣𝗹𝗮𝗶𝘀𝗶𝗿 𝗴𝗮𝗿𝗮𝗻𝘁𝗶"
+          }
+        },
+        "trustbadge_fWL3Ld": { "type": "trustbadge", "settings": {} },
+        "description": { "type": "description", "settings": {} },
+        "delivery_BHDJyE": {
+          "type": "delivery",
+          "settings": {
+            "content": "<p>LIvraison prévu entre le <strong>#date-start#</strong> et <strong>#date-end#</strong> </p>",
+            "no_weekend": true,
+            "start_delay": 0,
+            "end_delay": 6
+          }
+        },
+        "collapsible_tab_hJB773": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingrédient",
+            "icon": "apple",
+            "content": "",
+            "page": ""
+          }
+        },
+        "collapsible_tab_KWbReW": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Déclaration nutritionnelle",
+            "icon": "ruler",
+            "content": "",
+            "page": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "share": { "type": "share", "settings": { "share_label": "Partager" } },
+        "sticky_cart_QgrfMy": {
+          "type": "sticky-cart",
+          "settings": {
+            "color_scheme": "scheme-49c6e2f0-5243-4347-8363-9f4f3cdd6acf",
+            "show_variant": true,
+            "position": "right"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "text_m3tbh6",
+        "progress_gC6jwk",
+        "rating_fyc9AT",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "inventory_xtdDHA",
+        "four_infos_WzFhUN",
+        "trustbadge_fWL3Ld",
+        "description",
+        "delivery_BHDJyE",
+        "collapsible_tab_hJB773",
+        "collapsible_tab_KWbReW",
+        "buy_buttons",
+        "share",
+        "sticky_cart_QgrfMy"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "inverse",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "stacked",
+        "thumb_size": 94,
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "section_rounded": false,
+        "full_width": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Vous aimerez également..",
+        "heading_size": "h2",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "enable_slider": true,
+        "padding_top": 36,
+        "padding_bottom": 28,
+        "section_rounded": false,
+        "section_full_width": false
+      }
+    },
+    "1719752094b7a0260a": {
+      "type": "apps",
+      "settings": { "include_margins": true }
+    }
+  },
+  "order": ["main", "related-products", "1719752094b7a0260a"]
+}

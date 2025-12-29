@@ -1,0 +1,34 @@
+{%- liquid
+  if settings.icon_label_type == 'icon_only'
+    assign show_text = false
+    if cart == empty
+      render 'icon-cart-empty'
+    else
+      render 'icon-cart'
+    endif
+  elsif settings.icon_label_type == 'text_only'
+    assign show_text = true
+  endif
+-%}
+{% if show_text %}
+  <span class="icon-cart small-hide {{section.settings.menu_font_style }}">{{ 'sections.header.icons.cart' | t }}</span>
+  <span class="medium-hide large-up-hide"> 
+    {% liquid 
+      if cart == empty
+        render 'icon-cart-empty'
+      else
+        render 'icon-cart'
+      endif
+    %}
+  </span>
+{% endif %}
+<span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+{%- if cart != empty -%}
+  <div class="cart-count-bubble">
+    {%- if cart.item_count < 100 -%}
+      <span aria-hidden="true">{{ cart.item_count }}</span>
+    {%- endif -%}
+    <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+  </div>
+{%- endif -%}
+

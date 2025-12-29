@@ -1,0 +1,245 @@
+{{ 'component-faq.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'component-faq.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+  .section-{{ section.id }}-padding {
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  }
+
+  .section-{{ section.id }}-radius {
+    border-radius: {{ section.settings.border_block | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+  .section-{{ section.id }}-radius {
+    border-radius: {{ section.settings.border_block }}px;
+  }
+  }
+{%- endstyle -%}
+
+<div
+  class="isolate{% unless section.settings.full_width %} page-width {% if section.settings.section_rounded %}section-rounded{% endif %}{% endunless %}"
+>
+  <div
+    class="content-container color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding {% if section.settings.full_width == false and section.settings.section_rounded %}section-rounded{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+  >
+    {% if section.settings.title != blank %}
+        <div class="section-faq-heading section-faq-heading-{{ section.settings.title_alignment }}">
+          <div class="section-faq-heading-text">
+            <h2 class="section-faq-heading-title {{ section.settings.title_size }}">{{ section.settings.title }}</h2>
+          </div>
+        </div>
+    {% endif %}
+
+    <faq-items class="section-faq-items">
+      <div class="section-faq-items-wrapper section-faq-items-wrapper-{{ section.settings.desktop_faq_width }} section-{{ section.id }}-radius color-{{ section.settings.color_scheme }}">
+        {%- for faq in section.blocks -%}
+          <div class="section-faq-item">
+            <div class="section-faq-item-title">
+              <h3 class="h3">{{ faq.settings.faq_question | escape }}</h3>
+            </div>
+            <div class="section-faq-item-content">
+              <div class="section-faq-item-content-body">
+                {{ faq.settings.faq_answer }}
+                {% if faq.settings.faq_answer_page != blank %}
+                  {{ faq.settings.faq_answer_page.content }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </faq-items>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Faq",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Questions fréquemment posées",
+      "label": "Titre de la section"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "options": [
+        {
+          "value": "h3",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "Taille du titre"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.image-with-text.settings.desktop_content_alignment.options__3.label"
+        }
+      ],
+      "default": "left",
+      "label": "Alignement du titre"
+    },
+    {
+      "type": "checkbox",
+      "id": "section_rounded",
+      "default": false,
+      "label": "Section arrondie"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.rich-text.settings.full_width.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "Configuration du block des faqs"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme_block",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "border_block",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Arrondie",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "desktop_faq_width",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__1.label"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__2.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.image-with-text.settings.desktop_image_width.options__3.label"
+        }
+      ],
+      "default": "large",
+      "label": "Largeur du block sur ordinateur"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question & Réponse",
+      "settings": [
+        {
+          "type": "text",
+          "id": "faq_question",
+          "label": "Question",
+          "default": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quae, cumque!"
+        },
+        {
+          "type": "richtext",
+          "id": "faq_answer",
+          "label": "Réponse",
+          "default": "<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum eos minus laborum ipsa facere at aperiam aliquid placeat? Culpa modi labore commodi deleniti enim ut consectetur! Cupiditate aperiam porro iste!</p>"
+        },
+        {
+          "type": "page",
+          "id": "faq_answer_page",
+          "label": "Page"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faq",
+      "blocks": [
+        {
+          "type": "faq"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "faq"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

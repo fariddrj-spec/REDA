@@ -1,0 +1,489 @@
+<section class="rt-section">
+  <div class="rt-inner">
+
+    {%- comment -%} TOP TAG CARDS {%- endcomment -%}
+    <div class="rt-top">
+      <div class="rt-logo-kicker">
+        <span class="rt-kicker">{{ section.settings.kicker }}</span>
+      </div>
+
+      <div class="rt-tags">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tag_card' -%}
+            <article class="rt-tag-card">
+              {%- if block.settings.image != blank -%}
+                <div class="rt-tag-image">
+                  <img
+                    src="{{ block.settings.image | image_url: width: 400 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endif -%}
+              <div class="rt-tag-text">
+                <h3 class="rt-tag-label">{{ block.settings.label }}</h3>
+                <p class="rt-tag-title">{{ block.settings.title }}</p>
+              </div>
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} MAIN HERO {%- endcomment -%}
+    <div class="rt-hero">
+      <div class="rt-hero-text">
+
+        {%- if section.settings.hero_overline != blank -%}
+          <p class="rt-hero-overline">{{ section.settings.hero_overline }}</p>
+        {%- endif -%}
+
+        <h1 class="rt-hero-heading">
+          {{ section.settings.hero_heading }}
+        </h1>
+
+        {%- if section.settings.hero_body != blank -%}
+          <p class="rt-hero-body">{{ section.settings.hero_body }}</p>
+        {%- endif -%}
+
+        <form class="rt-hero-form" onsubmit="return false;">
+          <input
+            type="email"
+            class="rt-input"
+            placeholder="{{ section.settings.email_placeholder }}"
+            aria-label="Email"
+          >
+          <button type="submit" class="rt-btn-primary">
+            {{ section.settings.email_cta }}
+          </button>
+        </form>
+      </div>
+
+      {%- if section.settings.hero_side_image != blank -%}
+        <div class="rt-hero-media">
+          <img
+            src="{{ section.settings.hero_side_image | image_url: width: 800 }}"
+            alt="Hero visual"
+            loading="lazy"
+          >
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} BOTTOM TEXT + GALLERY {%- endcomment -%}
+    <div class="rt-bottom">
+      <div class="rt-bottom-text">
+
+        {%- if section.settings.bottom_kicker != blank -%}
+          <p class="rt-bottom-kicker">{{ section.settings.bottom_kicker }}</p>
+        {%- endif -%}
+
+        <h2 class="rt-bottom-heading">
+          {{ section.settings.bottom_heading }}
+        </h2>
+
+        {%- if section.settings.bottom_body != blank -%}
+          <p class="rt-bottom-body">{{ section.settings.bottom_body }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.bottom_cta_text != blank -%}
+          <a
+            href="{{ section.settings.bottom_cta_link | default: '#' }}"
+            class="rt-btn-secondary"
+          >
+            {{ section.settings.bottom_cta_text }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="rt-gallery">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'gallery_image' and block.settings.image != blank -%}
+            <figure class="rt-gallery-item">
+              <img
+                src="{{ block.settings.image | image_url: width: 600 }}"
+                alt="{{ block.settings.alt | escape }}"
+                loading="lazy"
+              >
+            </figure>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+  </div>
+
+  <style>
+    .rt-section {
+      padding: 60px 16px 80px;
+      background: radial-gradient(circle at top left, #F9E6D7, #B6A5FF 45%, #1a1024 120%);
+      color: #fdfbff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+    }
+    .rt-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .rt-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .rt-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(249, 230, 215, 0.12);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rt-tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+    .rt-tag-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: default;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .rt-tag-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .rt-tag-image img {
+      display: block;
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+    .rt-tag-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rt-tag-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .rt-tag-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .rt-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+    .rt-hero-text {
+      max-width: 560px;
+    }
+    .rt-hero-overline {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.85;
+    }
+    .rt-hero-heading {
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.1;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+    .rt-hero-body {
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+    .rt-hero-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .rt-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .rt-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    .rt-btn-primary {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #8B2DF7;
+      color: #ffffff;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rt-btn-primary:hover {
+      background: #a547ff;
+      box-shadow: 0 10px 24px rgba(139, 45, 247, 0.5);
+      transform: translateY(-1px);
+    }
+    .rt-hero-media img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .rt-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .rt-bottom-kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+    .rt-bottom-heading {
+      font-size: 26px;
+      line-height: 1.3;
+      margin: 0 0 12px;
+    }
+    .rt-bottom-body {
+      font-size: 15px;
+      line-height: 1.7;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+    .rt-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 230, 215, 0.6);
+      font-size: 13px;
+      text-decoration: none;
+      color: #fdfbff;
+      gap: 6px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .rt-btn-secondary:hover {
+      background: rgba(249, 230, 215, 0.12);
+      border-color: #f9e6d7;
+      transform: translateY(-1px);
+    }
+
+    .rt-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rt-gallery-item {
+      overflow: hidden;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .rt-gallery-item img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .rt-gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+      .rt-hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .rt-hero-media {
+        order: -1;
+      }
+      .rt-bottom {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .rt-section {
+        padding: 40px 14px 60px;
+      }
+      .rt-tags {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rt-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Roadtrip live hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Top kicker",
+      "default": "Road Trips"
+    },
+    {
+      "type": "text",
+      "id": "hero_overline",
+      "label": "Hero overline",
+      "default": "# Breathe in peace."
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero main title",
+      "default": "Breathe out the world."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_body",
+      "label": "Hero paragraph",
+      "default": "Find freedom on the open road, where every sunrise brings a new horizon. Let the stars guide your nights and the silence fill your soul."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "email_cta",
+      "label": "Email button text",
+      "default": "Try for free"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_side_image",
+      "label": "Hero side image"
+    },
+    {
+      "type": "text",
+      "id": "bottom_kicker",
+      "label": "Bottom kicker",
+      "default": "Chase horizons, not routines"
+    },
+    {
+      "type": "text",
+      "id": "bottom_heading",
+      "label": "Bottom heading",
+      "default": "Find beauty beyond the map"
+    },
+    {
+      "type": "textarea",
+      "id": "bottom_body",
+      "label": "Bottom paragraph",
+      "default": "Every journey holds a story waiting to be told. Escape the ordinary, explore the unknown, and let the open road inspire your next adventure."
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_text",
+      "label": "Bottom CTA text",
+      "default": "Start Exploring"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_link",
+      "label": "Bottom CTA link",
+      "default": "#"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag_card",
+      "name": "Top tag card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Small label",
+          "default": "New Horizons"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Road Trips"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "gallery_image",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "default": "Roadtrip moment"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Roadtrip live hero demo",
+      "blocks": [
+        { "type": "tag_card" },
+        { "type": "tag_card" },
+        { "type": "tag_card" },
+        { "type": "gallery_image" },
+        { "type": "gallery_image" },
+        { "type": "gallery_image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

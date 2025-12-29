@@ -1,0 +1,43 @@
+<div class="product-four-icons{% if block.settings.lines %} lines{% endif %} quick-add-hidden">
+    <div class="rx-row mb-2">
+        <div class="rx-col-6">
+            <span>
+                {% if block.settings.img1 != blank %}
+                    {{ block.settings.img1 | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.img1.alt }}
+                {% endif %}
+                <span>
+
+                {{ block.settings.text1 }}
+                </span>
+            </span>
+        </div>
+        <div class="rx-col-6">
+            <span>
+                {% if block.settings.img2 != blank %}
+                    {{ block.settings.img2 | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.img2.alt }}
+                {% endif %}
+                <span>{{ block.settings.text2 }}</span>
+            </span>
+        </div>
+    </div>
+    <div class="rx-row">
+        <div class="rx-col-6">
+            <span>
+                {% if block.settings.img3 != blank %}
+                    {{ block.settings.img3 | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.img3.alt }}
+                {% endif %}
+                <span>{{ block.settings.text3 }}</span>
+            </span>
+        </div>
+        <div class="rx-col-6">
+            <span>
+                {% if block.settings.img4 != blank %}
+                    {{ block.settings.img4 | image_url: width: 80 | image_tag: loading: 'lazy', alt: block.settings.img4.alt }}
+                {% endif %}
+                <span>{{ block.settings.text4 }}</span>
+            </span>
+        </div>
+    </div>
+</div>
+
+  

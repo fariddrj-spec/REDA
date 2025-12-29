@@ -1,0 +1,131 @@
+{% liquid 
+  assign media_aspect_ratio = section.settings.media_aspect 
+  assign image_shape = settings.card_image_shape
+  if is_product == true
+    assign main_image = img_object.featured_media
+  else
+    assign main_image = img_object.image
+  endif
+%}
+
+{%- if img_object and img_object != empty -%}
+    {%- liquid
+      assign ratio = 1
+      if main_image and media_aspect_ratio == 'portrait'
+        assign ratio = 0.8
+      elsif main_image and media_aspect_ratio == 'adapt'
+        assign ratio = main_image.aspect_ratio
+      endif
+      if ratio == 0 or ratio == null
+        assign ratio = 1
+      endif
+    -%}
+    <div class="card-wrapper underline-links-hover">
+        <div
+            class="
+                card card--{{ settings.card_style }}
+                {% if main_image %} card--media{% else %} card--text{% endif %}
+                {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}
+                {% if image_shape and image_shape != 'default' %} card--shape{% endif %}
+                {% if extend_height %} card--extend-height{% endif %}
+                {% if main_image == nil and settings.card_style == 'card' %} ratio{% endif %}
+                {% if horizontal_class %} card--horizontal{% endif %}
+            "
+            style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+        >
+            <div
+                class="card__inner {% if settings.card_style == 'standard' %}color-{{ settings.card_color_scheme }} gradient{% endif %}{% if main_image or settings.card_style == 'standard' %} ratio{% endif %}"
+                style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;"
+            >
+                {%- if main_image -%}
+                    <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
+                        <div class="media media--{{media_aspect_ratio}} media--hover-effect">
+                        {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+                            <img
+                                srcset="
+                                {%- if main_image.width >= 165 -%}{{ main_image | image_url: width: 165 }} 165w,{%- endif -%}
+                                {%- if main_image.width >= 360 -%}{{ main_image | image_url: width: 360 }} 360w,{%- endif -%}
+                                {%- if main_image.width >= 533 -%}{{ main_image | image_url: width: 533 }} 533w,{%- endif -%}
+                                {%- if main_image.width >= 720 -%}{{ main_image | image_url: width: 720 }} 720w,{%- endif -%}
+                                {%- if main_image.width >= 940 -%}{{ main_image | image_url: width: 940 }} 940w,{%- endif -%}
+                                {%- if main_image.width >= 1066 -%}{{ main_image | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                {{ main_image | image_url }} {{ main_image.width }}w
+                                "
+                                src="{{ main_image | image_url: width: 533 }}"
+                                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                alt="{{ main_image.alt | escape }}"
+                                class="motion-reduce"
+                                {% unless lazy_load == false %}
+                                loading="lazy"
+                                {% endunless %}
+                                width="{{ main_image.width }}"
+                                height="{{ main_image.height }}"
+                            >
+                            {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
+
+                            {%- if img_object.media[1] != null and show_secondary_image -%}
+                                <img
+                                srcset="
+                                    {%- if img_object.media[1].width >= 165 -%}{{ img_object.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
+                                    {%- if img_object.media[1].width >= 360 -%}{{ img_object.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
+                                    {%- if img_object.media[1].width >= 533 -%}{{ img_object.media[1] | image_url: width: 533 }} 533w,{%- endif -%}
+                                    {%- if img_object.media[1].width >= 720 -%}{{ img_object.media[1] | image_url: width: 720 }} 720w,{%- endif -%}
+                                    {%- if img_object.media[1].width >= 940 -%}{{ img_object.media[1] | image_url: width: 940 }} 940w,{%- endif -%}
+                                    {%- if img_object.media[1].width >= 1066 -%}{{ img_object.media[1] | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {{ img_object.media[1] | image_url }} {{ img_object.media[1].width }}w
+                                "
+                                src="{{ img_object.media[1] | image_url: width: 533 }}"
+                                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                alt=""
+                                class="motion-reduce"
+                                loading="lazy"
+                                width="{{ img_object.media[1].width }}"
+                                height="{{ img_object.media[1].height }}"
+                                >
+                            {%- endif -%}
+                        </div>
+                    </div>
+                {%- endif -%}
+                <div class="card__content">
+                    <div class="card__information">
+                        <h3
+                        class="card__heading"
+                        {% if main_image == null and settings.card_style == 'standard' %}
+                            id="title-{{ section_id }}-{{ img_object.id }}"
+                        {% endif %}
+                        >
+                        <a
+                            href="{{ img_object.url }}"
+                            id="StandardCardNoMediaLink-{{ section_id }}-{{ img_object.id }}"
+                            class="full-unstyled-link"
+                            aria-labelledby="StandardCardNoMediaLink-{{ section_id }}-{{ img_object.id }} NoMediaStandardBadge-{{ section_id }}-{{ img_object.id }}"
+                        >
+                            {{ title | escape }}
+                        </a>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="card__content">
+                <div class="card__information">
+                    <h3
+                        class="card__heading{% if main_image or settings.card_style == 'standard' %} h5{% endif %}"
+                        {% if main_image or settings.card_style == 'card' %}
+                        id="title-{{ section_id }}-{{ img_object.id }}"
+                        {% endif %}
+                    >
+                        <a
+                        href="{{ img_object.url }}"
+                        id="CardLink-{{ section_id }}-{{ img_object.id }}"
+                        class="full-unstyled-link"
+                        aria-labelledby="CardLink-{{ section_id }}-{{ img_object.id }} Badge-{{ section_id }}-{{ img_object.id }}"
+                        >
+                        {{ title | escape }}
+                        </a>
+                        <span class="feature-product__price">{{ price | money_with_currency }}</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %} 
