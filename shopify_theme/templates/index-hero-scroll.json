@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "diolata_hero_scroll": {
+      "type": "diolata-hero-scroll",
+      "settings": {
+        "bg_color_1": "#0f0518",
+        "bg_color_2": "#1e052e",
+        "bg_color_3": "#2a0942",
+        "stock_text": "IN STOCK",
+        "stock_color": "#00D47E",
+        "show_badge": true,
+        "badge_text": "THE PREMIERE RELEASE",
+        "heading_line_1": "The V1",
+        "heading_line_2": "Edition.",
+        "heading_color": "#e879f9",
+        "description": "A curated experience containing our signature 120g frosted glass jar of organic Ube. Pure, vibrant, and uncompromised.",
+        "button_url": "/collections/all",
+        "button_text": "Purchase V1",
+        "show_features": true,
+        "feature_text": "Limited Batch Release",
+        "accent_color": "#e9d5ff",
+        "show_cert_badge": true,
+        "cert_text": "USDA ORGANIC CERTIFIED",
+        "section2_heading_line_1": "100% Pure",
+        "section2_heading_line_2": "Philippines Origin.",
+        "section2_heading_color": "#fae6d7",
+        "show_stats": true,
+        "stat1_value": "0g",
+        "stat1_label": "Added Sugar",
+        "stat2_value": "HACCP",
+        "stat2_label": "Certified Safe",
+        "section2_description": "Sourced directly from volcanic soils. No fillers, no artificial colors. Just the authentic nutty vanilla profile of true purple yam.",
+        "link1_text": "Read Nutritional Label",
+        "link1_url": "/pages/nutritional-info",
+        "badge2_text": "Farm-to-Jar Traceable"
+      }
+    }
+  },
+  "order": [
+    "diolata_hero_scroll"
+  ]
+}
