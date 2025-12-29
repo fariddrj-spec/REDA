@@ -1,0 +1,563 @@
+<!-- DIOLATA Hero with Scroll Snap & Product Rotation -->
+
+<style>
+  /* Scroll Container */
+  .diolata-scroll-wrapper {
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    height: 100vh;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .diolata-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Snap Sections */
+  .diolata-snap-section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  
+  /* Reveal Animations */
+  .diolata-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .diolata-section-active .diolata-reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Fixed Product Container */
+  .diolata-fixed-product {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.7s ease;
+  }
+  
+  .diolata-product-image {
+    width: 400px;
+    height: 550px;
+    position: relative;
+    animation: diolata-float 6s ease-in-out infinite;
+  }
+  
+  @keyframes diolata-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .diolata-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(217, 70, 239, 0.4));
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  
+  /* Product Rotation States */
+  .diolata-show-front .diolata-product-image img {
+    transform: rotateY(0deg);
+  }
+  .diolata-show-back .diolata-product-image img {
+    transform: rotateY(180deg) scale(1.1);
+  }
+  
+  /* Stock Badge */
+  .diolata-stock-badge {
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .diolata-fixed-product {
+      position: relative;
+      width: 100%;
+      height: 40vh;
+      margin-bottom: 2rem;
+    }
+    .diolata-product-image {
+      width: 280px;
+      height: 350px;
+    }
+    .diolata-snap-section {
+      scroll-snap-align: none;
+    }
+  }
+</style>
+
+<div class="diolata-scroll-wrapper">
+  
+  <!-- SECTION 1: The V1 Edition -->
+  <section 
+    class="diolata-snap-section relative flex items-center" 
+    style="background: linear-gradient(90deg, {{ section.settings.bg_color_1 }} 0%, {{ section.settings.bg_color_2 }} 50%, {{ section.settings.bg_color_3 }} 100%);"
+    data-product-view="front"
+  >
+    <div class="container mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        
+        <!-- Mobile Product Image -->
+        <div class="diolata-fixed-product md:hidden">
+          <div class="diolata-product-image">
+            {% if section.settings.product_image_front %}
+              {{ section.settings.product_image_front | image_url: width: 800 | image_tag: alt: 'Product Front' }}
+            {% endif %}
+            <div class="diolata-stock-badge">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ section.settings.stock_color }}; animation: pulse 2s ease-in-out infinite;"></span>
+              <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: white; font-weight: 600;">{{ section.settings.stock_text }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content Column -->
+        <div class="diolata-reveal max-w-lg">
+          <!-- Badge -->
+          {% if section.settings.show_badge %}
+          <div class="flex items-center gap-3 mb-8">
+            <span style="height: 1px; width: 32px; background: {{ section.settings.accent_color }};"></span>
+            <span style="color: {{ section.settings.accent_color }}; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600;">{{ section.settings.badge_text }}</span>
+          </div>
+          {% endif %}
+          
+          <!-- Heading -->
+          <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 600; line-height: 0.9; color: white; margin-bottom: 2rem;">
+            {{ section.settings.heading_line_1 }} <br>
+            <span style="color: {{ section.settings.heading_color }}; font-style: italic;">{{ section.settings.heading_line_2 }}</span>
+          </h1>
+          
+          <!-- Description -->
+          <p style="color: rgba(255, 255, 255, 0.7); font-size: 1rem; line-height: 1.8; margin-bottom: 2.5rem; max-width: 28rem;">
+            {{ section.settings.description }}
+          </p>
+          
+          <!-- CTA Button -->
+          {% if section.settings.button_url != blank %}
+          <div class="flex flex-col sm:flex-row items-start gap-6">
+            <a href="{{ section.settings.button_url }}" class="shiny-cta group" style="position: relative; overflow: hidden; border-radius: 12px; padding: 0.875rem 2rem; font-weight: 500; color: white; background: #2e1065; border: 1px solid transparent; cursor: pointer; transition: transform 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+              <span style="position: relative; z-index: 10;">{{ section.settings.button_text }}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            
+            {% if section.settings.show_features %}
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2" style="color: {{ section.settings.accent_color }}; font-size: 12px; font-weight: 500;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>{{ section.settings.feature_text }}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: {{ section.settings.stock_color }}; animation: pulse 2s ease-in-out infinite;"></span>
+                <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.9);">{{ section.settings.stock_text }}</span>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+        
+        <!-- Desktop: Empty spacer for product -->
+        <div class="hidden md:block"></div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- SECTION 2: 100% Pure Philippines Origin -->
+  <section 
+    class="diolata-snap-section relative flex items-center" 
+    style="background: linear-gradient(90deg, {{ section.settings.bg_color_1 }} 0%, {{ section.settings.bg_color_2 }} 50%, {{ section.settings.bg_color_3 }} 100%);"
+    data-product-view="back"
+  >
+    <div class="container mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        
+        <!-- Mobile Product Image -->
+        <div class="diolata-fixed-product md:hidden">
+          <div class="diolata-product-image">
+            {% if section.settings.product_image_back %}
+              {{ section.settings.product_image_back | image_url: width: 800 | image_tag: alt: 'Product Back' }}
+            {% endif %}
+            <div class="diolata-stock-badge">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ section.settings.stock_color }}; animation: pulse 2s ease-in-out infinite;"></span>
+              <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: white; font-weight: 600;">{{ section.settings.stock_text }}</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content Column -->
+        <div class="diolata-reveal max-w-lg">
+          <!-- Certification Badge -->
+          {% if section.settings.show_cert_badge %}
+          <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid rgba(0, 213, 126, 0.3); background: rgba(0, 213, 126, 0.1); color: #00D47E; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            {{ section.settings.cert_text }}
+          </div>
+          {% endif %}
+          
+          <!-- Heading -->
+          <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: white; margin-bottom: 2rem;">
+            {{ section.settings.section2_heading_line_1 }} <br>
+            <span style="color: {{ section.settings.section2_heading_color }}; font-style: italic;">{{ section.settings.section2_heading_line_2 }}</span>
+          </h2>
+          
+          <!-- Stats Grid -->
+          {% if section.settings.show_stats %}
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem; border-left: 1px solid rgba(255, 255, 255, 0.2); padding-left: 1.5rem;">
+            <div>
+              <div style="font-family: 'Playfair Display', serif; font-size: 2rem; color: {{ section.settings.accent_color }}; margin-bottom: 0.25rem;">{{ section.settings.stat1_value }}</div>
+              <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.7);">{{ section.settings.stat1_label }}</div>
+            </div>
+            <div>
+              <div style="font-family: 'Playfair Display', serif; font-size: 2rem; color: {{ section.settings.accent_color }}; margin-bottom: 0.25rem;">{{ section.settings.stat2_value }}</div>
+              <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.7);">{{ section.settings.stat2_label }}</div>
+            </div>
+          </div>
+          {% endif %}
+          
+          <!-- Description -->
+          <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem; line-height: 1.8; margin-bottom: 2rem; max-width: 26rem;">
+            {{ section.settings.section2_description }}
+          </p>
+          
+          <!-- Links -->
+          <div class="flex flex-wrap items-center gap-6">
+            {% if section.settings.link1_text != blank %}
+            <a href="{{ section.settings.link1_url }}" style="color: {{ section.settings.accent_color }}; border-bottom: 1px solid rgba(233, 213, 255, 0.3); padding-bottom: 0.25rem; font-size: 12px; text-transform: uppercase; letter-spacing: 0.15em; text-decoration: none; transition: all 0.3s;">
+              {{ section.settings.link1_text }}
+            </a>
+            {% endif %}
+            
+            {% if section.settings.badge2_text != blank %}
+            <span style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.05); padding: 0.25rem 0.75rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              {{ section.settings.badge2_text }}
+            </span>
+            {% endif %}
+          </div>
+        </div>
+        
+        <!-- Desktop: Empty spacer for product -->
+        <div class="hidden md:block"></div>
+      </div>
+    </div>
+  </section>
+  
+</div>
+
+<!-- Fixed Product Image (Desktop Only) -->
+<div class="diolata-fixed-product hidden md:flex" id="diolata-hero-product">
+  <div class="diolata-product-image">
+    <img id="diolata-hero-product-img" src="{{ section.settings.product_image_front | image_url: width: 800 }}" alt="Product">
+    <div class="diolata-stock-badge">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: {{ section.settings.stock_color }}; display: block;"></span>
+      <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: white; font-weight: 600;">{{ section.settings.stock_text }}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const sections = document.querySelectorAll('.diolata-snap-section');
+  const productWrapper = document.getElementById('diolata-hero-product');
+  const productImg = document.getElementById('diolata-hero-product-img');
+  
+  const frontImg = "{{ section.settings.product_image_front | image_url: width: 800 }}";
+  const backImg = "{{ section.settings.product_image_back | image_url: width: 800 }}";
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sections.forEach(s => s.classList.remove('diolata-section-active'));
+        entry.target.classList.add('diolata-section-active');
+        
+        const view = entry.target.getAttribute('data-product-view');
+        if (view === 'back' && productImg) {
+          productWrapper.classList.add('diolata-show-back');
+          productWrapper.classList.remove('diolata-show-front');
+          productImg.src = backImg;
+        } else if (productImg) {
+          productWrapper.classList.add('diolata-show-front');
+          productWrapper.classList.remove('diolata-show-back');
+          productImg.src = frontImg;
+        }
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0.5
+  });
+  
+  sections.forEach(section => observer.observe(section));
+})();
+</script>
+
+<style>
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .shiny-cta::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent 0%, transparent 20%, #e879f9 40%, #a855f7 50%, #e879f9 60%, transparent 80%, transparent 100%);
+    animation: rotate 4s linear infinite;
+    border-radius: 12px;
+  }
+  
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DIOLATA Hero Scroll",
+  "tag": "section",
+  "class": "diolata-hero-scroll-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_1",
+      "label": "Background Color Start",
+      "default": "#0f0518"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_2",
+      "label": "Background Color Middle",
+      "default": "#1e052e"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_3",
+      "label": "Background Color End",
+      "default": "#2a0942"
+    },
+    {
+      "type": "header",
+      "content": "Product Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_front",
+      "label": "Product Image (Front View)"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image_back",
+      "label": "Product Image (Back View)"
+    },
+    {
+      "type": "text",
+      "id": "stock_text",
+      "label": "Stock Badge Text",
+      "default": "IN STOCK"
+    },
+    {
+      "type": "color",
+      "id": "stock_color",
+      "label": "Stock Indicator Color",
+      "default": "#00D47E"
+    },
+    {
+      "type": "header",
+      "content": "Section 1: The V1 Edition"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "THE PREMIERE RELEASE"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "The V1"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2 (Italic)",
+      "default": "Edition."
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Line 2 Color",
+      "default": "#e879f9"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A curated experience containing our signature 120g frosted glass jar of organic Ube. Pure, vibrant, and uncompromised."
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Purchase V1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show Feature Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_text",
+      "label": "Feature Text",
+      "default": "Limited Batch Release"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#e9d5ff"
+    },
+    {
+      "type": "header",
+      "content": "Section 2: Philippines Origin"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cert_badge",
+      "label": "Show Certification Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cert_text",
+      "label": "Certification Text",
+      "default": "USDA ORGANIC CERTIFIED"
+    },
+    {
+      "type": "text",
+      "id": "section2_heading_line_1",
+      "label": "Heading Line 1",
+      "default": "100% Pure"
+    },
+    {
+      "type": "text",
+      "id": "section2_heading_line_2",
+      "label": "Heading Line 2 (Italic)",
+      "default": "Philippines Origin."
+    },
+    {
+      "type": "color",
+      "id": "section2_heading_color",
+      "label": "Heading Line 2 Color",
+      "default": "#fae6d7"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Stats",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stat1_value",
+      "label": "Stat 1 Value",
+      "default": "0g"
+    },
+    {
+      "type": "text",
+      "id": "stat1_label",
+      "label": "Stat 1 Label",
+      "default": "Added Sugar"
+    },
+    {
+      "type": "text",
+      "id": "stat2_value",
+      "label": "Stat 2 Value",
+      "default": "HACCP"
+    },
+    {
+      "type": "text",
+      "id": "stat2_label",
+      "label": "Stat 2 Label",
+      "default": "Certified Safe"
+    },
+    {
+      "type": "textarea",
+      "id": "section2_description",
+      "label": "Description",
+      "default": "Sourced directly from volcanic soils. No fillers, no artificial colors. Just the authentic nutty vanilla profile of true purple yam."
+    },
+    {
+      "type": "text",
+      "id": "link1_text",
+      "label": "Link Text",
+      "default": "Read Nutritional Label"
+    },
+    {
+      "type": "url",
+      "id": "link1_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "badge2_text",
+      "label": "Bottom Badge Text",
+      "default": "Farm-to-Jar Traceable"
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Hero Scroll"
+    }
+  ]
+}
+{% endschema %}
