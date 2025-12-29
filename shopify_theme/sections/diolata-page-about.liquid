@@ -1,0 +1,105 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section class="min-h-screen w-full relative py-32" style="background: linear-gradient(90deg, #0f0518 0%, #1e052e 50%, #2a0942 100%);">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <!-- Page Header -->
+    <div class="text-center mb-16 reveal-text">
+      <span class="text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block" style="color: #d946ef;">Our Story</span>
+      <h1 class="text-5xl md:text-7xl font-semibold tracking-tight text-white mb-6" data-testid="about-title">{{ page.title }}</h1>
+    </div>
+    
+    <!-- Content -->
+    <div class="prose prose-invert prose-lg max-w-none reveal-text">
+      <div class="text-fuchsia-100/80 leading-relaxed space-y-6">
+        {{ page.content }}
+      </div>
+    </div>
+    
+    <!-- Mission Cards -->
+    {% if section.settings.show_mission %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+      <div class="card-glass rounded-2xl p-8 text-center reveal-grid-item" data-testid="mission-quality">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d946ef" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-3">Quality First</h3>
+        <p class="text-sm text-gray-400">Premium organic ingredients sourced directly from volcanic highlands</p>
+      </div>
+      
+      <div class="card-glass rounded-2xl p-8 text-center reveal-grid-item" data-testid="mission-sustainability">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00D47E" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-3">Sustainability</h3>
+        <p class="text-sm text-gray-400">Eco-friendly packaging and ethical farming practices</p>
+      </div>
+      
+      <div class="card-glass rounded-2xl p-8 text-center reveal-grid-item" data-testid="mission-community">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fae6d7" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-3">Community</h3>
+        <p class="text-sm text-gray-400">Supporting local farmers and culinary creators</p>
+      </div>
+    </div>
+    {% endif %}
+    
+    <!-- CTA -->
+    {% if section.settings.show_cta %}
+    <div class="text-center mt-16">
+      <a href="{{ section.settings.cta_url }}" class="shiny-cta inline-flex" data-testid="about-cta">
+        <span class="relative z-10 flex items-center justify-center gap-2">
+          {{ section.settings.cta_text }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA About Page",
+  "tag": "section",
+  "class": "diolata-about-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_mission",
+      "label": "Show Mission Cards",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show CTA Button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Shop Our Collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL",
+      "default": "/collections/all"
+    }
+  ]
+}
+{% endschema %}

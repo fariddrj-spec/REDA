@@ -1,0 +1,101 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section class="min-h-screen w-full relative py-32" style="background: linear-gradient(90deg, #0f0518 0%, #1e052e 50%, #2a0942 100%);">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <!-- Page Header -->
+    <div class="text-center mb-16 reveal-text">
+      <span class="text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block" style="color: #d946ef;">Help Center</span>
+      <h1 class="text-5xl md:text-7xl font-semibold tracking-tight text-white mb-6" data-testid="faq-title">{{ page.title }}</h1>
+      <p class="text-fuchsia-100/70 font-light text-lg max-w-2xl mx-auto">Find answers to commonly asked questions</p>
+    </div>
+    
+    <!-- FAQ Accordion -->
+    <div class="space-y-4">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq_item' %}
+        <details class="card-glass rounded-2xl overflow-hidden group" {{ block.shopify_attributes }} data-testid="faq-item-{{ forloop.index }}">
+          <summary class="px-6 py-5 cursor-pointer flex justify-between items-center hover:bg-white/5 transition-colors">
+            <h3 class="text-lg font-semibold text-white pr-4">{{ block.settings.question }}</h3>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 transform group-open:rotate-180 transition-transform">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="px-6 pb-5 text-gray-400 leading-relaxed">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+    <!-- Still Need Help CTA -->
+    {% if section.settings.show_contact_cta %}
+    <div class="card-glass rounded-2xl p-8 text-center mt-16 reveal-text">
+      <h3 class="text-2xl font-semibold text-white mb-4">Still have questions?</h3>
+      <p class="text-gray-400 mb-6">Our support team is here to help</p>
+      <a href="{{ section.settings.contact_url }}" class="shiny-cta inline-flex" data-testid="faq-contact-cta">
+        <span class="relative z-10 flex items-center justify-center gap-2">
+          Contact Support
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </span>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA FAQ Page",
+  "tag": "section",
+  "class": "diolata-faq-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_contact_cta",
+      "label": "Show Contact CTA",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact Page URL",
+      "default": "/pages/contact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is DIOLATA Ube powder?"
+        },
+        {
+          "type": "html",
+          "id": "answer",
+          "label": "Answer",
+          "default": "DIOLATA is 100% pure, organic purple yam (Ube) powder sourced from the volcanic highlands of the Philippines. It contains no additives, preservatives, or artificial colors."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA FAQ",
+      "blocks": [
+        {"type": "faq_item", "settings": {"question": "What is DIOLATA Ube powder?", "answer": "DIOLATA is 100% pure, organic purple yam (Ube) powder sourced from the volcanic highlands of the Philippines."}},
+        {"type": "faq_item", "settings": {"question": "How should I store my Ube powder?", "answer": "Store in a cool, dry place away from direct sunlight. The UV-blocking glass jar helps preserve potency for up to 2 years."}},
+        {"type": "faq_item", "settings": {"question": "What is your shipping policy?", "answer": "We offer free shipping on orders over $50 within the US. International shipping is available."}},
+        {"type": "faq_item", "settings": {"question": "Can I return my purchase?", "answer": "Yes! We offer a 30-day satisfaction guarantee. If you're not happy, contact us for a full refund."}}
+      ]
+    }
+  ]
+}
+{% endschema %}
