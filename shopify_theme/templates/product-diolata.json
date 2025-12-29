@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "diolata_product_page": {
+      "type": "diolata-product-page",
+      "settings": {
+        "show_related_products": true
+      }
+    }
+  },
+  "order": [
+    "diolata_product_page"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "diolata_collection_page": {
+      "type": "diolata-collection-page"
+    }
+  },
+  "order": [
+    "diolata_collection_page"
+  ]
+}
