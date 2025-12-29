@@ -1,0 +1,187 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section 
+  id="{{ section.id }}"
+  class="w-full relative py-20" 
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="container mx-auto px-6 max-w-3xl">
+    <div class="text-center reveal-text">
+      {% if section.settings.icon != blank %}
+      <div class="inline-flex items-center justify-center mb-6">
+        {{ section.settings.icon }}
+      </div>
+      {% endif %}
+      
+      <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">
+        {{ section.settings.heading }}
+      </h2>
+      
+      {% if section.settings.subheading != blank %}
+      <p class="text-gray-400 text-sm md:text-base mb-8">{{ section.settings.subheading }}</p>
+      {% endif %}
+      
+      {% if section.settings.show_discount_badge %}
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-semibold mb-8" 
+           style="background: {{ section.settings.badge_bg }}; color: {{ section.settings.badge_color }}; border-color: {{ section.settings.badge_border }};">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+        {{ section.settings.discount_text }}
+      </div>
+      {% endif %}
+      
+      <form 
+        id="diolata-newsletter-form" 
+        class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" 
+        action="/contact#newsletter-form" 
+        method="post" 
+        accept-charset="UTF-8"
+        data-testid="newsletter-form"
+      >
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        
+        <input 
+          type="email" 
+          name="contact[email]" 
+          placeholder="{{ section.settings.placeholder }}" 
+          required
+          class="flex-1 px-4 py-3 rounded-lg text-sm border border-white/20 focus:outline-none focus:border-white/40 transition-colors"
+          style="background: {{ section.settings.input_bg }}; color: {{ section.settings.input_text }};"
+          data-testid="newsletter-email-input"
+        />
+        
+        <button 
+          type="submit" 
+          class="shiny-cta px-6 py-3 whitespace-nowrap"
+          data-testid="newsletter-submit-button"
+        >
+          {{ section.settings.button_text }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+      
+      {% if section.settings.disclaimer != blank %}
+      <p class="text-xs text-gray-500 mt-4">{{ section.settings.disclaimer }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #diolata-newsletter-form input:focus {
+    outline: none;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "DIOLATA Newsletter",
+  "tag": "section",
+  "class": "diolata-newsletter-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0f0518"
+    },
+    {
+      "type": "html",
+      "id": "icon",
+      "label": "Icon SVG",
+      "default": "<svg width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='#e9d5ff' stroke-width='2'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'></path><polyline points='22,6 12,13 2,6'></polyline></svg>"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the DIOLATA Community"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subscribe to get exclusive recipes, early access to new products, and a special welcome gift."
+    },
+    {
+      "type": "header",
+      "content": "Discount Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_badge",
+      "label": "Show Discount Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount Text",
+      "default": "Get 10% OFF your first order"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "Badge Background",
+      "default": "#00D47E"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_border",
+      "label": "Badge Border Color",
+      "default": "#00D47E"
+    },
+    {
+      "type": "header",
+      "content": "Form Settings"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input Placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "color",
+      "id": "input_bg",
+      "label": "Input Background",
+      "default": "rgba(0, 0, 0, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "input_text",
+      "label": "Input Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer Text",
+      "default": "We respect your privacy. Unsubscribe at any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Newsletter",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
