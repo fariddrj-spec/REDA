@@ -1,0 +1,271 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+{{ 'diolata-animations.js' | asset_url | script_tag }}
+
+<section class="min-h-screen w-full relative py-32" style="background: linear-gradient(90deg, #0f0518 0%, #1e052e 50%, #2a0942 100%);">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+      
+      <!-- Product Images Column -->
+      <div class="sticky top-32">
+        <div class="relative">
+          <!-- 3D Product Display -->
+          <div id="product-3d-container" class="w-full h-[500px] md:h-[600px] relative animate-float" data-testid="product-3d-display">
+            <div class="crop-container relative">
+              <div class="absolute inset-4 bg-fuchsia-900/40 blur-3xl -z-10 rounded-full"></div>
+              {% if product.featured_image %}
+                <img 
+                  src="{{ product.featured_image | image_url: width: 800 }}" 
+                  alt="{{ product.featured_image.alt | escape }}"
+                  class="crop-image select-none"
+                  id="product-main-image"
+                />
+              {% endif %}
+            </div>
+          </div>
+          
+          <!-- Thumbnail Images -->
+          {% if product.images.size > 1 %}
+          <div class="flex gap-4 mt-6 overflow-x-auto no-scrollbar">
+            {% for image in product.images %}
+              <button 
+                class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all {% if forloop.first %}border-fuchsia-500{% else %}border-white/20 hover:border-white/40{% endif %}"
+                onclick="changeProductImage('{{ image | image_url: width: 800 }}', this)"
+                data-testid="product-thumbnail-{{ forloop.index }}"
+              >
+                <img src="{{ image | image_url: width: 160 }}" alt="{{ image.alt | escape }}" class="w-full h-full object-cover" />
+              </button>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Product Details Column -->
+      <div class="reveal-text">
+        <!-- Breadcrumb -->
+        <nav class="text-xs text-gray-400 mb-6 flex items-center gap-2">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <a href="/collections/{{ product.collections.first.handle }}" class="hover:text-white transition-colors">{{ product.collections.first.title }}</a>
+          <span>/</span>
+          <span class="text-white">{{ product.title }}</span>
+        </nav>
+        
+        <!-- Product Title -->
+        <h1 class="text-5xl md:text-6xl font-semibold tracking-tight text-white mb-4 leading-tight">{{ product.title }}</h1>
+        
+        <!-- Price -->
+        <div class="flex items-center gap-4 mb-8">
+          <span class="text-4xl font-semibold text-white" id="product-price" data-testid="product-price">
+            {{ product.selected_or_first_available_variant.price | money }}
+          </span>
+          {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+            <span class="text-xl text-gray-500 line-through">
+              {{ product.selected_or_first_available_variant.compare_at_price | money }}
+            </span>
+          {% endif %}
+        </div>
+        
+        <!-- Stock Badge -->
+        <div class="flex items-center gap-2 mb-8">
+          <span class="w-2 h-2 rounded-full bg-[#00D47E] animate-pulse"></span>
+          <span class="text-xs uppercase tracking-widest text-white/90">
+            {% if product.available %}In Stock{% else %}Out of Stock{% endif %}
+          </span>
+        </div>
+        
+        <!-- Description -->
+        <div class="text-fuchsia-100/70 font-light text-base leading-relaxed mb-8">
+          {{ product.description }}
+        </div>
+        
+        <!-- Product Form -->
+        {% form 'product', product, id: 'product-form', data-testid: 'product-form' %}
+          
+          <!-- Variant Selector (Size: 120g / 80g) -->
+          {% if product.variants.size > 1 %}
+          <div class="mb-8">
+            <label class="block text-sm font-semibold text-white mb-4 uppercase tracking-widest">Select Size</label>
+            <div class="flex gap-4">
+              {% for variant in product.variants %}
+                <label class="flex-1">
+                  <input 
+                    type="radio" 
+                    name="id" 
+                    value="{{ variant.id }}" 
+                    class="hidden peer" 
+                    {% if variant == product.selected_or_first_available_variant %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                    data-variant-price="{{ variant.price | money }}"
+                    data-variant-selector
+                    data-testid="variant-option-{{ variant.title }}"
+                  />
+                  <div class="card-glass rounded-xl p-4 text-center cursor-pointer transition-all border-2 border-transparent peer-checked:border-fuchsia-500 peer-disabled:opacity-50 peer-disabled:cursor-not-allowed" data-testid="variant-card-{{ variant.title }}">
+                    <div class="text-xl font-semibold text-white mb-1">{{ variant.title }}</div>
+                    <div class="text-sm text-gray-400">{{ variant.price | money }}</div>
+                  </div>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
+          {% endif %}
+          
+          <!-- Quantity -->
+          <div class="mb-8">
+            <label class="block text-sm font-semibold text-white mb-4 uppercase tracking-widest">Quantity</label>
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="decrementQuantity()" class="w-12 h-12 rounded-lg bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white font-semibold" data-testid="quantity-decrease">-</button>
+              <input type="number" name="quantity" value="1" min="1" id="product-quantity" class="w-20 text-center bg-white/5 border border-white/20 rounded-lg py-3 text-white font-semibold focus:outline-none focus:border-fuchsia-500 transition-colors" data-testid="quantity-input" />
+              <button type="button" onclick="incrementQuantity()" class="w-12 h-12 rounded-lg bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center text-white font-semibold" data-testid="quantity-increase">+</button>
+            </div>
+          </div>
+          
+          <!-- Add to Cart Button -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button 
+              type="submit" 
+              name="add"
+              class="shiny-cta flex-1 justify-center"
+              {% unless product.available %}disabled{% endunless %}
+              data-testid="add-to-cart-button"
+            >
+              <span class="relative z-10 flex items-center justify-center gap-2">
+                {% if product.available %}
+                  Add to Cart
+                {% else %}
+                  Out of Stock
+                {% endif %}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+              </span>
+            </button>
+            
+            <button 
+              type="button" 
+              class="w-full sm:w-auto px-6 py-3 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+              data-testid="buy-now-button"
+            >
+              Buy It Now
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        {% endform %}
+        
+        <!-- Product Features -->
+        <div class="space-y-4 border-t border-white/10 pt-8">
+          <div class="flex items-start gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D47E" stroke-width="2" class="flex-shrink-0 mt-1">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <h4 class="font-semibold text-white mb-1">100% Organic</h4>
+              <p class="text-sm text-gray-400">USDA certified organic with no additives</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D47E" stroke-width="2" class="flex-shrink-0 mt-1">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <h4 class="font-semibold text-white mb-1">Premium Glass Jar</h4>
+              <p class="text-sm text-gray-400">UV-blocking frosted glass packaging</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D47E" stroke-width="2" class="flex-shrink-0 mt-1">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div>
+              <h4 class="font-semibold text-white mb-1">Free Shipping</h4>
+              <p class="text-sm text-gray-400">On orders over $50</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products -->
+{% if section.settings.show_related_products %}
+<section class="w-full relative py-20" style="background: #0f0518;">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-12 text-center">You May Also Like</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-testid="related-products">
+      {% assign related_products = product.collections.first.products | where_not: 'id', product.id | limit: 3 %}
+      {% for related_product in related_products %}
+        <a href="{{ related_product.url }}" class="card-glass rounded-2xl p-6 group hover:scale-105 transition-transform" data-testid="related-product-{{ forloop.index }}">
+          <div class="aspect-square rounded-xl overflow-hidden mb-4">
+            <img src="{{ related_product.featured_image | image_url: width: 400 }}" alt="{{ related_product.title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">{{ related_product.title }}</h3>
+          <p class="text-fuchsia-300 font-semibold">{{ related_product.price | money }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<script>
+  // Quantity Controls
+  function incrementQuantity() {
+    const input = document.getElementById('product-quantity');
+    input.value = parseInt(input.value) + 1;
+  }
+  
+  function decrementQuantity() {
+    const input = document.getElementById('product-quantity');
+    if (parseInt(input.value) > 1) {
+      input.value = parseInt(input.value) - 1;
+    }
+  }
+  
+  // Image Switcher
+  function changeProductImage(src, element) {
+    document.getElementById('product-main-image').src = src;
+    document.querySelectorAll('[onclick^=\"changeProductImage\"]').forEach(btn => {
+      btn.classList.remove('border-fuchsia-500');
+      btn.classList.add('border-white/20');
+    });
+    element.classList.add('border-fuchsia-500');
+    element.classList.remove('border-white/20');
+  }
+  
+  // Variant Selector - Update Price
+  document.querySelectorAll('[data-variant-selector]').forEach(selector => {
+    selector.addEventListener('change', function() {
+      const price = this.getAttribute('data-variant-price');
+      document.getElementById('product-price').textContent = price;
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "DIOLATA Product",
+  "tag": "section",
+  "class": "diolata-product-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_related_products",
+      "label": "Show Related Products",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
