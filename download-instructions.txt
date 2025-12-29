@@ -1,0 +1,35 @@
+===========================================
+DIOLATA SHOPIFY THEME - INSTRUCTIONS
+===========================================
+
+OPTION 1: TÉLÉCHARGER VIA COMMANDE
+-----------------------------------
+Dans votre terminal, tapez:
+
+cd /app
+ls -lh diolata-shopify-theme.zip
+
+Le fichier est là: /app/diolata-shopify-theme.zip (1.2MB)
+
+
+OPTION 2: UTILISER SHOPIFY CLI
+-------------------------------
+1. Installez Shopify CLI
+2. cd /app/shopify_theme
+3. shopify theme push
+
+
+OPTION 3: COPIER LES FICHIERS MANUELLEMENT
+------------------------------------------
+Tous les fichiers sont dans: /app/shopify_theme/
+
+Structure:
+- /app/shopify_theme/assets/diolata-*.css et *.js
+- /app/shopify_theme/sections/diolata-*.liquid
+- /app/shopify_theme/templates/*-diolata.json
+
+
+OPTION 4: JE VOUS FOURNIS LE CODE
+----------------------------------
+Dites-moi quels fichiers vous voulez voir et je vous les affiche!
+
