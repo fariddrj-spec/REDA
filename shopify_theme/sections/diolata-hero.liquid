@@ -1,0 +1,194 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+{{ 'diolata-animations.js' | asset_url | script_tag }}
+
+<section 
+  id="{{ section.id }}"
+  class="min-h-screen w-full relative flex items-center pt-24 md:pt-0" 
+  data-diolata-section
+  data-product-view="front" 
+  data-product-visible="true"
+  style="background: linear-gradient(90deg, {{ section.settings.bg_color_1 }} 0%, {{ section.settings.bg_color_2 }} 50%, {{ section.settings.bg_color_3 }} 100%);"
+>
+  <div class="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 h-full items-center">
+    <div class="flex flex-col reveal-text h-full z-20 md:justify-center mt-10 md:mt-0">
+      
+      {% if section.settings.show_badge %}
+      <div class="flex items-center gap-3 mb-8">
+        <span class="h-px w-8" style="background: {{ section.settings.accent_color }};"></span>
+        <span class="text-xs tracking-[0.3em] uppercase font-semibold" style="color: {{ section.settings.accent_color }};">{{ section.settings.badge_text }}</span>
+      </div>
+      {% endif %}
+      
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-semibold tracking-tight text-white mb-8 leading-[0.9]">
+        {{ section.settings.heading_line_1 }} <br>
+        <span class="italic font-serif" style="color: {{ section.settings.accent_color }};">{{ section.settings.heading_line_2 }}</span>
+      </h1>
+      
+      <p class="text-fuchsia-100/70 font-light text-sm md:text-lg leading-relaxed max-w-md mb-10">
+        {{ section.settings.description }}
+      </p>
+      
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        {% if section.settings.button_url != blank %}
+        <a href="{{ section.settings.button_url }}" class="shiny-cta group w-full sm:w-auto text-center justify-center flex" data-testid="hero-cta-button">
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            {{ section.settings.button_text }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
+        </a>
+        {% endif %}
+        
+        <div class="flex flex-col gap-1">
+          {% if section.settings.show_features %}
+          <div class="flex items-center gap-2 text-xs font-medium" style="color: {{ section.settings.accent_color }}; opacity: 0.8;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>{{ section.settings.feature_text }}</span>
+          </div>
+          {% endif %}
+          
+          {% if section.settings.show_stock_badge %}
+          <div class="flex items-center gap-2 mt-1">
+            <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: {{ section.settings.stock_color }};"></span>
+            <span class="text-[10px] uppercase tracking-widest text-white/90">{{ section.settings.stock_text }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    
+    <!-- Spacer for product image -->
+    <div class="h-[40vh] md:h-full block"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA Hero",
+  "tag": "section",
+  "class": "diolata-hero-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_1",
+      "label": "Background Color 1",
+      "default": "#0f0518"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_2",
+      "label": "Background Color 2",
+      "default": "#1e052e"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_3",
+      "label": "Background Color 3",
+      "default": "#2a0942"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "The Premiere Release"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "The V1"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2 (Italic)",
+      "default": "Edition."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A curated experience containing our signature 120g frosted glass jar of organic Ube. Pure, vibrant, and uncompromised."
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Purchase V1"
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show Feature Text",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_text",
+      "label": "Feature Text",
+      "default": "Limited Batch Release"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_badge",
+      "label": "Show Stock Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stock_text",
+      "label": "Stock Text",
+      "default": "In Stock"
+    },
+    {
+      "type": "color",
+      "id": "stock_color",
+      "label": "Stock Indicator Color",
+      "default": "#00D47E"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#e9d5ff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Hero",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
