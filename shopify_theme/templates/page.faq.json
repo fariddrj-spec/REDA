@@ -1,1 +1,66 @@
-{"sections":{"main":{"type":"main-page","disabled":true,"settings":{"padding_top":28,"padding_bottom":28}},"collapsible_content_bQaq9E":{"type":"collapsible-content","blocks":{"collapsible_row_yFWjW8":{"type":"collapsible_row","settings":{"heading":"Comment passer une commande ?","icon":"check_mark","row_content":"<p>Pour passer une commande sur notre site, il vous suffit de sélectionner les produits que vous souhaitez acheter et de les ajouter à votre panier.<\/p><p>Une fois votre sélection terminée, cliquez sur \"Commander\" et suivez les étapes pour finaliser votre achat.<\/p>","page":""}},"collapsible_row_yxRjr7":{"type":"collapsible_row","settings":{"heading":"Comment puis-je payer ma commande ?","icon":"check_mark","row_content":"<p>Nous acceptons plusieurs modes de paiement, tels <br\/>que les cartes de crédit, les cartes de débit, Paypal et les virements <br\/>bancaires.<\/p>","page":""}},"collapsible_row_QH9dVz":{"type":"collapsible_row","settings":{"heading":"Comment suivre ma commande ?","icon":"check_mark","row_content":"<p>Vous pouvez suivre l'état de votre commande en vous connectant à votre compte client ou en utilisant le numéro de suivi qui vous a été communiqué lors de la confirmation de votre commande.<br\/><br\/>Vous pouvez également contacter notre service clientèle pour obtenir des informations sur l'état de votre commande.<\/p>","page":""}},"collapsible_row_xb8id4":{"type":"collapsible_row","settings":{"heading":"Quels sont les modes de livraison disponibles ?","icon":"check_mark","row_content":"<p>Nous proposons plusieurs options de livraison, telles que la livraison à domicile, le dépôt ou la livraison en magasin.<\/p><p>Notre livreur est DPD, pour assurer une livraison fiable et rapide !<br\/><br\/>Les frais d'expédition et les délais de livraison varient en fonction de <br\/>l'option choisie. Vous pouvez sélectionner l'option qui vous convient le mieux lors de la finalisation de votre commande.<\/p>","page":""}},"collapsible_row_EQ8QAA":{"type":"collapsible_row","settings":{"heading":"Comment puis-je annuler ou modifier ma commande ?","icon":"check_mark","row_content":"<p>Si vous souhaitez annuler ou modifier votre commande, veuillez nous contacter dès que possible. Si votre commande a déjà été expédiée, il peut être difficile de la modifier ou de l'annuler.<\/p><p>Dans ce cas, vous devrez peut-être attendre de recevoir votre commande et la renvoyer conformément à notre politique de retour.<\/p>","page":""}},"collapsible_row_kXU4yE":{"type":"collapsible_row","settings":{"heading":"Quel est le délai de livraison de ma commande ?","icon":"check_mark","row_content":"<p>Les délais de livraison varient en fonction de l'option de livraison choisie lors de la commande.<br\/><br\/>Le délai de livraison est généralement compris entre 3 jours ouvrables.<\/p>","page":""}},"collapsible_row_ChjExA":{"type":"collapsible_row","settings":{"heading":"Comment retourner un produit ?","icon":"check_mark","row_content":"<p>Si vous souhaitez retourner un produit, veuillez nous contacter pour obtenir les instructions de retour.<br\/><br\/>Veuillez noter que les produits doivent être retournés dans leur emballage d'origine et en parfait état. Les frais de retour sont à votre charge.<\/p>","page":""}},"collapsible_row_HDThAb":{"type":"collapsible_row","settings":{"heading":"Comment utiliser un code de réduction ?","icon":"check_mark","row_content":"<p>Pour utiliser un code de réduction, il suffit de le saisir dans la case prévue à cet effet lors du paiement.<br\/><br\/>La promotion sera appliquée directement au prix du produit.<\/p>","page":""}}},"block_order":["collapsible_row_yFWjW8","collapsible_row_yxRjr7","collapsible_row_QH9dVz","collapsible_row_xb8id4","collapsible_row_EQ8QAA","collapsible_row_kXU4yE","collapsible_row_ChjExA","collapsible_row_HDThAb"],"settings":{"caption":"FAQ's","heading":"Questions fréquentes","heading_size":"h1","heading_alignment":"center","layout":"none","color_scheme":"","container_color_scheme":"","open_first_collapsible_row":false,"image_ratio":"adapt","desktop_layout":"image_second","padding_top":36,"padding_bottom":36}}},"order":["main","collapsible_content_bQaq9E"]}
+{
+  "sections": {
+    "diolata_page_faq": {
+      "type": "diolata-page-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is DIOLATA Ube powder?",
+            "answer": "<p>DIOLATA is 100% pure, organic purple yam (Ube) powder sourced from the volcanic highlands of the Philippines. It contains no additives, preservatives, or artificial colors - just pure Ube goodness.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How should I store my Ube powder?",
+            "answer": "<p>Store in a cool, dry place away from direct sunlight. The UV-blocking frosted glass jar helps preserve the powder's potency and vibrant color for up to 2 years when stored properly.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What's the difference between 120g and 80g?",
+            "answer": "<p>Both contain the same premium quality Ube powder. The 120g jar is our standard size, perfect for regular bakers. The 80g is ideal for trying DIOLATA for the first time or for smaller projects.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your shipping policy?",
+            "answer": "<p>We offer free standard shipping on orders over $50 within the US. Express shipping is available for an additional fee. International shipping is available to select countries.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I return my purchase?",
+            "answer": "<p>Yes! We offer a 30-day satisfaction guarantee. If you're not completely happy with your purchase, contact us for a full refund. Product must be unopened and in original packaging.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is DIOLATA certified organic?",
+            "answer": "<p>Yes! Our Ube powder is USDA certified organic and HACCP certified for food safety. We maintain the highest quality standards from farm to jar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "show_contact_cta": true,
+        "contact_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "diolata_page_faq"
+  ]
+}

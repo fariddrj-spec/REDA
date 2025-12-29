@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "diolata_page_about": {
+      "type": "diolata-page-about",
+      "settings": {
+        "show_mission": true,
+        "show_cta": true,
+        "cta_text": "Shop Our Collection",
+        "cta_url": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "diolata_page_about"
+  ]
+}

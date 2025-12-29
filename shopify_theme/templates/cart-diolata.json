@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "diolata_cart_page": {
+      "type": "diolata-cart-page"
+    }
+  },
+  "order": [
+    "diolata_cart_page"
+  ]
+}
