@@ -74,7 +74,13 @@
     </script>
 <meta name="google-site-verification" content="1M2DgMWnSw3_wChjxWMPZzGnlf0yaJkKs-_WQSXEPnM" /></head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="diolata-theme gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    <!-- DIOLATA Fluid Background Canvas -->
+    <canvas id="diolata-fluid" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-60 mix-blend-screen"></canvas>
+    
+    <!-- DIOLATA Static Pattern Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-pattern opacity-30"></div>
+    
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -85,7 +91,7 @@
 
     {% sections 'header-group' %}
 
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    <main id="MainContent" class="content-for-layout focus-none relative z-20" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
