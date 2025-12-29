@@ -1,0 +1,163 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section 
+  id="{{ section.id }}"
+  class="min-h-screen h-auto w-full relative flex items-center justify-center py-20 md:py-0" 
+  data-diolata-section
+  data-product-view="front" 
+  data-product-visible="false"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="container mx-auto px-6 relative z-10 h-full flex flex-col justify-center">
+    <div class="flex justify-between items-end mb-10 reveal-text">
+      <div>
+        {% if section.settings.badge_text != blank %}
+        <span class="text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block" style="color: {{ section.settings.accent_color }};">{{ section.settings.badge_text }}</span>
+        {% endif %}
+        
+        <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white">
+          {{ section.settings.heading | replace: '{accent}', '<span class="font-serif italic" style="color: ' | append: section.settings.accent_color | append: ';">' | replace: '{/accent}', '</span>' }}
+        </h2>
+      </div>
+      
+      {% if section.settings.cta_text != blank and section.settings.cta_url != blank %}
+      <a href="{{ section.settings.cta_url }}" class="hidden md:flex items-center gap-2 px-4 py-2 border border-white/10 rounded-full text-xs hover:bg-white/5 transition-colors" data-testid="gallery-view-all">
+        {{ section.settings.cta_text }}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+      {% endif %}
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-4 md:h-[60vh]">
+      {% for block in section.blocks %}
+        {% assign grid_class = block.settings.grid_size %}
+        <div class="{{ grid_class }} relative group rounded-2xl overflow-hidden reveal-grid-item cursor-pointer min-h-[200px] md:min-h-0" {{ block.shopify_attributes }} data-testid="gallery-item-{{ forloop.index }}">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 800 | image_tag: 
+              class: 'w-full h-full object-cover transition-transform duration-700 group-hover:scale-105',
+              alt: block.settings.title,
+              loading: 'lazy'
+            }}
+          {% else %}
+            <img src="https://cdn.shopify.com/s/files/1/0000/0000/0000/files/placeholder.png" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="{{ block.settings.title }}" />
+          {% endif %}
+          
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            {% if block.settings.label != blank %}
+            <span class="text-[10px] font-semibold text-fuchsia-400 uppercase tracking-widest mb-1">{{ block.settings.label }}</span>
+            {% endif %}
+            {% if block.settings.title != blank %}
+            <h4 class="text-xl font-medium">{{ block.settings.title }}</h4>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    {% if section.settings.cta_text != blank and section.settings.cta_url != blank %}
+    <div class="mt-8 flex justify-center md:hidden">
+      <a href="{{ section.settings.cta_url }}" class="flex items-center gap-2 px-6 py-3 border border-white/10 rounded-full text-xs hover:bg-white/5 transition-colors">
+        {{ section.settings.cta_text }}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA Gallery",
+  "tag": "section",
+  "class": "diolata-gallery-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0f0518"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Showcase"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where Flavor Meets {accent}Artistry{/accent}"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#fae6d7"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "View Full Gallery"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_item",
+      "name": "Gallery Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "grid_size",
+          "label": "Grid Size",
+          "options": [
+            {"value": "col-span-2 row-span-2", "label": "Large (2x2)"},
+            {"value": "col-span-2", "label": "Wide (2x1)"},
+            {"value": "row-span-2", "label": "Tall (1x2)"},
+            {"value": "", "label": "Small (1x1)"}
+          ],
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Gallery",
+      "blocks": [
+        {"type": "gallery_item", "settings": {"grid_size": "col-span-2 row-span-2", "label": "Recipe", "title": "Signature Ube Layer Cake"}},
+        {"type": "gallery_item", "settings": {"title": "Iced Ube Latte"}},
+        {"type": "gallery_item", "settings": {"title": "Crinkle Cookies"}},
+        {"type": "gallery_item", "settings": {"grid_size": "col-span-2", "title": "Artisanal Gelato"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

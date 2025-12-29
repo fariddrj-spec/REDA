@@ -1,0 +1,168 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section 
+  id="{{ section.id }}"
+  class="min-h-screen h-auto w-full relative flex items-center justify-center py-20 md:py-0" 
+  data-diolata-section
+  data-product-view="front" 
+  data-product-visible="false"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <!-- Background Glow -->
+  {% if section.settings.show_glow %}
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] blur-[120px] rounded-full pointer-events-none" style="background: {{ section.settings.glow_color }}; opacity: 0.2;"></div>
+  {% endif %}
+
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-16 reveal-text">
+      {% if section.settings.badge_text != blank %}
+      <span class="text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block" style="color: {{ section.settings.accent_color }};">{{ section.settings.badge_text }}</span>
+      {% endif %}
+      
+      <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white">
+        {{ section.settings.heading | replace: '{accent}', '</span><span class="text-gradient-purple">' | replace: '{/accent}', '</span>' | split: '</span>' | join: '</span>' }}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {% for block in section.blocks %}
+        <div class="card-glass rounded-2xl p-8 flex flex-col items-start gap-4 group reveal-grid-item" {{ block.shopify_attributes }} data-testid="feature-card-{{ forloop.index }}">
+          <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-purple-500/20 group-hover:border-purple-500/40 transition-colors">
+            {% if block.settings.icon != blank %}
+              {{ block.settings.icon }}
+            {% else %}
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-fuchsia-200">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+            {% endif %}
+          </div>
+          
+          <h3 class="text-xl font-semibold text-white mt-2">{{ block.settings.title }}</h3>
+          
+          <p class="text-sm text-gray-400 leading-relaxed">{{ block.settings.description }}</p>
+          
+          {% if block.settings.link_text != blank and block.settings.link_url != blank %}
+          <a href="{{ block.settings.link_url }}" class="mt-auto text-[11px] uppercase tracking-widest text-fuchsia-300 group-hover:text-fuchsia-100 flex items-center gap-2 pt-4">
+            {{ block.settings.link_text }}
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA Features",
+  "tag": "section",
+  "class": "diolata-features-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0f0518"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_glow",
+      "label": "Show Background Glow",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Glow Color",
+      "default": "#7c3aed"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "The Science"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Preserving the {accent}Purple Gold{/accent}",
+      "info": "Use {accent} and {/accent} to highlight text"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#d946ef"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon SVG",
+          "default": "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' class='text-fuchsia-200'><circle cx='12' cy='12' r='10'></circle></svg>"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Describe your feature here with compelling copy that highlights the benefit."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link Text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Volcanic Soil",
+            "description": "Grown in the nutrient-rich volcanic highlands of the Philippines, providing a distinct mineral profile and deep pigment unavailable elsewhere."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Cold-Milled Process",
+            "description": "Our proprietary low-temperature milling technique preserves 98% of the natural enzymes and the vibrant anthocyanin content."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "UV-Block Glass",
+            "description": "Housed in premium frosted glass that blocks harmful light spectrums, ensuring your powder stays potent on the shelf for up to 2 years."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
