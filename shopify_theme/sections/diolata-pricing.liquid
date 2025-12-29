@@ -1,0 +1,254 @@
+{{ 'diolata-theme.css' | asset_url | stylesheet_tag }}
+
+<section 
+  id="{{ section.id }}"
+  class="min-h-screen h-auto w-full relative flex items-center justify-center py-20 md:py-0" 
+  data-diolata-section
+  data-product-view="front" 
+  data-product-visible="false"
+  style="background: {{ section.settings.bg_color }};"
+>
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="text-center mb-12 reveal-text">
+      {% if section.settings.badge_text != blank %}
+      <span class="text-[10px] uppercase tracking-[0.2em] font-semibold mb-2 block" style="color: {{ section.settings.accent_color }};">{{ section.settings.badge_text }}</span>
+      {% endif %}
+      
+      <h2 class="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-4">
+        {{ section.settings.heading | replace: '{accent}', '<span style="color: ' | append: section.settings.accent_color | append: ';">' | replace: '{/accent}', '</span>' }}
+      </h2>
+      
+      {% if section.settings.subheading != blank %}
+      <p class="text-gray-400 text-sm max-w-lg mx-auto">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      {% for block in section.blocks %}
+        {% if block.settings.is_featured %}
+        <!-- Featured Plan -->
+        <div class="relative rounded-2xl reveal-grid-item flex flex-col transform md:-translate-y-4 h-full mt-6 md:mt-0" {{ block.shopify_attributes }} data-testid="pricing-featured">
+          <div class="absolute inset-0 rounded-2xl opacity-20 blur-md" style="background: linear-gradient(to bottom, {{ section.settings.accent_color }}, {{ section.settings.accent_secondary }});"></div>
+          <div class="relative p-8 rounded-2xl h-full flex flex-col shadow-2xl border" style="background: {{ section.settings.card_bg_color }}; border-color: {{ section.settings.accent_color }}80;">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-widest text-white shadow-lg" style="background: linear-gradient(to right, {{ section.settings.accent_color }}, {{ section.settings.accent_secondary }});">{{ block.settings.badge }}</div>
+            
+            <div class="flex justify-between items-start mb-6">
+              <div class="flex items-center gap-3">
+                <div class="p-2 rounded-lg text-white" style="background: {{ section.settings.accent_color }}33;">
+                  {% if block.settings.icon != blank %}
+                    {{ block.settings.icon }}
+                  {% else %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>
+                  {% endif %}
+                </div>
+                <div>
+                  <h3 class="font-semibold text-sm text-white">{{ block.settings.title }}</h3>
+                  <p class="text-[10px] text-gray-400">{{ block.settings.subtitle }}</p>
+                </div>
+              </div>
+              <input type="checkbox" class="custom-checkbox" {% if block.settings.preselected %}checked{% endif %}>
+            </div>
+            
+            <div class="mb-6">
+              <span class="text-3xl font-semibold">{{ block.settings.price }}</span>
+              <span class="text-gray-500 text-xs">{{ block.settings.price_suffix }}</span>
+            </div>
+            
+            <ul class="space-y-3 mb-8 text-xs text-gray-300 flex-1">
+              {% assign features = block.settings.features | newline_to_br | split: '<br />' %}
+              {% for feature in features %}
+                {% if feature != blank %}
+                <li class="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: {{ section.settings.accent_color }};">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                  {{ feature }}
+                </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+            
+            <button class="w-full py-3 rounded-xl text-white text-xs font-semibold hover:shadow-lg transition-all mt-auto" style="background: linear-gradient(to right, {{ section.settings.accent_color }}, {{ section.settings.accent_secondary }}); box-shadow: 0 0 20px {{ section.settings.accent_color }}40;" data-testid="pricing-cta-featured">
+              {{ block.settings.button_text }}
+            </button>
+          </div>
+        </div>
+        {% else %}
+        <!-- Regular Plan -->
+        <div class="card-glass p-8 rounded-2xl reveal-grid-item flex flex-col h-full" {{ block.shopify_attributes }} data-testid="pricing-plan-{{ forloop.index }}">
+          <div class="flex justify-between items-start mb-6">
+            <div class="flex items-center gap-3">
+              <div class="p-2 bg-white/5 rounded-lg text-gray-300">
+                {% if block.settings.icon != blank %}
+                  {{ block.settings.icon }}
+                {% else %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle></svg>
+                {% endif %}
+              </div>
+              <div>
+                <h3 class="font-semibold text-sm">{{ block.settings.title }}</h3>
+                <p class="text-[10px] text-gray-500">{{ block.settings.subtitle }}</p>
+              </div>
+            </div>
+            <input type="checkbox" class="custom-checkbox" {% if block.settings.preselected %}checked{% endif %}>
+          </div>
+          
+          <div class="mb-6">
+            <span class="text-3xl font-semibold">{{ block.settings.price }}</span>
+            <span class="text-gray-500 text-xs">{{ block.settings.price_suffix }}</span>
+          </div>
+          
+          <ul class="space-y-3 mb-8 text-xs text-gray-300 flex-1">
+            {% assign features = block.settings.features | newline_to_br | split: '<br />' %}
+            {% for feature in features %}
+              {% if feature != blank %}
+              <li class="flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-400">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+                {{ feature }}
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          
+          <button class="w-full py-3 rounded-xl border border-white/20 text-xs font-semibold hover:bg-white hover:text-black transition-colors mt-auto" data-testid="pricing-cta-{{ forloop.index }}">
+            {{ block.settings.button_text }}
+          </button>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DIOLATA Pricing",
+  "tag": "section",
+  "class": "diolata-pricing-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#0f0518"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Featured Card Background",
+      "default": "#1a0b2e"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Selection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose Your {accent}Collection{/accent}"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Flexible options designed to grow with your creative ambitions. Start fresh or upgrade your pantry."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#d946ef"
+    },
+    {
+      "type": "color",
+      "id": "accent_secondary",
+      "label": "Accent Secondary Color",
+      "default": "#8b5cf6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pricing_plan",
+      "name": "Pricing Plan",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_featured",
+          "label": "Featured Plan",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Text (Featured Only)",
+          "default": "Most Popular"
+        },
+        {
+          "type": "html",
+          "id": "icon",
+          "label": "Icon SVG"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Plan Title",
+          "default": "The Starter"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Plan Subtitle",
+          "default": "Perfect for home bakers"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$28"
+        },
+        {
+          "type": "text",
+          "id": "price_suffix",
+          "label": "Price Suffix",
+          "default": "/ jar"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features (one per line)",
+          "default": "120g V1 Edition Jar\nRecipe Booklet\nStandard Shipping"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Get Started"
+        },
+        {
+          "type": "checkbox",
+          "id": "preselected",
+          "label": "Preselect Checkbox",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DIOLATA Pricing",
+      "blocks": [
+        {"type": "pricing_plan"},
+        {"type": "pricing_plan", "settings": {"is_featured": true, "preselected": true}},
+        {"type": "pricing_plan"}
+      ]
+    }
+  ]
+}
+{% endschema %}
