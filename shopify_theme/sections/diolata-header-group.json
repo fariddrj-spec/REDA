@@ -1,0 +1,55 @@
+{
+  "name": "DIOLATA Header Group",
+  "type": "header",
+  "sections": {
+    "diolata_header": {
+      "type": "diolata-header",
+      "blocks": {
+        "nav_link_1": {
+          "type": "nav_link",
+          "settings": {
+            "text": "V1 Edition",
+            "link": "/collections/all",
+            "highlight": false
+          }
+        },
+        "nav_link_2": {
+          "type": "nav_link",
+          "settings": {
+            "text": "Process",
+            "link": "/pages/process",
+            "highlight": false
+          }
+        },
+        "nav_link_3": {
+          "type": "nav_link",
+          "settings": {
+            "text": "Gallery",
+            "link": "/pages/gallery",
+            "highlight": false
+          }
+        },
+        "nav_link_4": {
+          "type": "nav_link",
+          "settings": {
+            "text": "Shop",
+            "link": "/collections/all",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "nav_link_1",
+        "nav_link_2",
+        "nav_link_3",
+        "nav_link_4"
+      ],
+      "settings": {
+        "logo_text": "DIOLATA"
+      }
+    }
+  },
+  "order": [
+    "diolata_header"
+  ]
+}

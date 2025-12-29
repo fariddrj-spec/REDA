@@ -1,0 +1,44 @@
+{
+  "name": "DIOLATA Footer Group",
+  "type": "footer",
+  "sections": {
+    "diolata_footer": {
+      "type": "diolata-footer",
+      "blocks": {
+        "link_column_1": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Product",
+            "links": "V1 Edition|/products/v1-edition\nLab Reports|/pages/lab-reports\nRecipes|/pages/recipes"
+          }
+        },
+        "link_column_2": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Support",
+            "links": "Documentation|/pages/documentation\nShipping Policy|/policies/shipping-policy\nCommunity|/pages/community"
+          }
+        }
+      },
+      "block_order": [
+        "link_column_1",
+        "link_column_2"
+      ],
+      "settings": {
+        "bg_color": "rgba(0, 0, 0, 0.4)",
+        "border_color": "rgba(255, 255, 255, 0.05)",
+        "brand_name": "DIOLATA",
+        "brand_description": "Illuminating creativity through authentic organic ingredients. Transform your artistic vision into stunning reality with the essence of Ube.",
+        "accent_color": "#d946ef",
+        "accent_secondary": "#8b5cf6",
+        "show_social": true,
+        "show_newsletter": true,
+        "newsletter_heading": "Subscribe to the waitlist",
+        "newsletter_text": "Get notified about V2 drops."
+      }
+    }
+  },
+  "order": [
+    "diolata_footer"
+  ]
+}
